@@ -1,4 +1,4 @@
-const CACHE = 'hot-crm-v17';   // v17: תיקון פריסת חלון הגיבויים (מובייל/RTL) — שורות קומפקטיות, בלי גלישה
+const CACHE = 'hot-crm-v18';   // v18: ערכת נושא כהה-Motion למסכי העבודה (קנבס שדה-זרימה + זוהר נודד) + מסגרת HUD
 const META_CACHE = 'hot-crm-meta';
 const ASSETS = ['./manifest.json', './office-bg.jpg', './mountains-bg.mp4', './icon-192.png', './icon-512.png', './badge-96.png'];
 
