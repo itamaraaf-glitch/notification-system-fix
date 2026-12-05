@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>גבעתיים 29/2026 – מבנה החיבור</title>
+<style>
+  body { margin: 0; background: #fff; font-family: Arial, "DejaVu Sans", sans-serif; }
+  svg text { font-family: Arial, "DejaVu Sans", sans-serif; }
+</style>
+</head>
+<body>
+<!-- סרטוט מבנה החיבור לפי חוברת המכרז (מפרט נספח ב'1, נספח ו', SLA). מקור הנתונים בהערות למטה. -->
+<svg id="d" xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" direction="rtl">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F4E79"/></marker>
+    <marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7F7F7F"/></marker>
+  </defs>
+
+  <!-- כותרת -->
+  <text x="700" y="38" text-anchor="middle" font-size="26" font-weight="bold" fill="#1F4E79">עיריית גבעתיים – מכרז מסגרת 29/2026: מבנה החיבור הנדרש</text>
+  <text x="700" y="66" text-anchor="middle" font-size="16" fill="#404040">אינטרנט נפרד לכל אתר – "באנדל ספק ותשתית" – כ-100 אתרים: משרדי עירייה, בתי ספר וגני ילדים</text>
+
+  <!-- אינטרנט -->
+  <ellipse cx="700" cy="130" rx="150" ry="38" fill="#DEEAF6" stroke="#1F4E79" stroke-width="2"/>
+  <text x="700" y="137" text-anchor="middle" font-size="20" font-weight="bold" fill="#1F4E79">אינטרנט</text>
+
+  <!-- ספק הזוכה -->
+  <rect x="330" y="200" width="740" height="150" rx="10" fill="#F2F2F2" stroke="#1F4E79" stroke-width="2"/>
+  <text x="1050" y="228" text-anchor="start" font-size="19" font-weight="bold" fill="#1F4E79">הספק הזוכה – ספק אינטרנט (ISP) + תשתית</text>
+  <!-- רכיבי ספק -->
+  <rect x="820" y="245" width="230" height="90" rx="8" fill="#fff" stroke="#7F7F7F"/>
+  <text x="935" y="275" text-anchor="middle" font-size="16" font-weight="bold">שירות ספק (ISP)</text>
+  <text x="935" y="298" text-anchor="middle" font-size="13">כתובת IP קבועה – לפי דרישה</text>
+  <text x="935" y="318" text-anchor="middle" font-size="13">(מחירון: עד 15 ₪)</text>
+
+  <rect x="580" y="245" width="225" height="90" rx="8" fill="#FFF2CC" stroke="#BF9000"/>
+  <text x="692" y="272" text-anchor="middle" font-size="16" font-weight="bold">סינון "אינטרנט בטוח"</text>
+  <text x="692" y="295" text-anchor="middle" font-size="13">משרד החינוך – בסיסי, ללא תוספת</text>
+  <text x="692" y="315" text-anchor="middle" font-size="13">(מוסדות חינוך – חוזר מנכ"ל)</text>
+
+  <rect x="345" y="245" width="220" height="90" rx="8" fill="#fff" stroke="#7F7F7F"/>
+  <text x="455" y="272" text-anchor="middle" font-size="16" font-weight="bold">מוקד, NOC ופורטל</text>
+  <text x="455" y="295" text-anchor="middle" font-size="13">24/7 לתקלות משביתות; מנהל תיק</text>
+  <text x="455" y="315" text-anchor="middle" font-size="13">פורטל: חשבוניות, דוחות, קווים לפי אתר</text>
+
+  <line x1="700" y1="168" x2="700" y2="200" stroke="#1F4E79" stroke-width="3" marker-end="url(#ar)"/>
+
+  <!-- תשתית -->
+  <rect x="330" y="385" width="740" height="56" rx="10" fill="#E2EFDA" stroke="#548235" stroke-width="2"/>
+  <text x="700" y="410" text-anchor="middle" font-size="18" font-weight="bold" fill="#375623">תשתית גישה לכל אתר – 100/10 Mbps לפחות (סיב / כבלים)</text>
+  <text x="700" y="431" text-anchor="middle" font-size="13" fill="#375623">זמינות 99.7% בשנה • פתרון תקלה / טכנאי עד 3 ימי עבודה • אתר חדש עד 5 ימי עבודה • הסבת כל האתרים עד 60 ימי עסקים</text>
+  <line x1="700" y1="350" x2="700" y2="385" stroke="#1F4E79" stroke-width="3" marker-end="url(#ar)"/>
+
+  <!-- קווים לאתרים -->
+  <line x1="1150" y1="441" x2="1150" y2="505" stroke="#1F4E79" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="700" y1="441" x2="700" y2="505" stroke="#1F4E79" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="250" y1="441" x2="250" y2="505" stroke="#1F4E79" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M330,413 H250 V441" fill="none" stroke="#1F4E79" stroke-width="2"/>
+  <path d="M1070,413 H1150 V441" fill="none" stroke="#1F4E79" stroke-width="2"/>
+
+  <!-- אתר: משרד עירוני -->
+  <g>
+    <rect x="1010" y="505" width="280" height="250" rx="10" fill="#fff" stroke="#1F4E79" stroke-width="2"/>
+    <text x="1150" y="533" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F4E79">משרד / מוסד עירוני</text>
+    <text x="1150" y="555" text-anchor="middle" font-size="13" fill="#404040">למשל בניין העירייה, שינקין 6</text>
+  </g>
+  <!-- אתר: בית ספר -->
+  <g>
+    <rect x="560" y="505" width="280" height="250" rx="10" fill="#fff" stroke="#1F4E79" stroke-width="2"/>
+    <text x="700" y="533" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F4E79">בית ספר</text>
+    <text x="700" y="555" text-anchor="middle" font-size="13" fill="#404040">סינון "אינטרנט בטוח" חובה</text>
+  </g>
+  <!-- אתר: גן ילדים -->
+  <g>
+    <rect x="110" y="505" width="280" height="250" rx="10" fill="#fff" stroke="#1F4E79" stroke-width="2"/>
+    <text x="250" y="533" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F4E79">גן ילדים</text>
+    <text x="250" y="555" text-anchor="middle" font-size="13" fill="#404040">סינון "אינטרנט בטוח" חובה</text>
+  </g>
+
+  <!-- תוכן אחיד בכל אתר -->
+  <g id="site">
+    <rect x="1035" y="575" width="230" height="78" rx="8" fill="#DEEAF6" stroke="#1F4E79"/>
+    <text x="1150" y="600" text-anchor="middle" font-size="15" font-weight="bold">נתב / מודם (ציוד קצה)</text>
+    <text x="1150" y="620" text-anchor="middle" font-size="12">מסופק, מוגדר ומתוחזק ע"י הספק</text>
+    <text x="1150" y="640" text-anchor="middle" font-size="12">כפתור פיזי לכיבוי / הדלקת Wi-Fi</text>
+    <line x1="1105" y1="653" x2="1085" y2="685" stroke="#7F7F7F" stroke-width="2" marker-end="url(#ag)"/>
+    <line x1="1195" y1="653" x2="1215" y2="685" stroke="#7F7F7F" stroke-width="2" marker-end="url(#ag)"/>
+    <rect x="1035" y="688" width="105" height="44" rx="6" fill="#fff" stroke="#7F7F7F"/>
+    <text x="1087" y="715" text-anchor="middle" font-size="14">LAN קווי</text>
+    <rect x="1160" y="688" width="105" height="44" rx="6" fill="#fff" stroke="#7F7F7F"/>
+    <text x="1212" y="715" text-anchor="middle" font-size="14">Wi-Fi</text>
+  </g>
+  <use href="#site" x="-450" y="0"/>
+  <use href="#site" x="-900" y="0"/>
+
+  <!-- כ-100 אתרים -->
+  <text x="700" y="785" text-anchor="middle" font-size="16" font-weight="bold" fill="#1F4E79">× כ-100 אתרים – כל אתר מנוי נפרד, מחיר חודשי קבוע לאתר (כולל התקנה, נתב ותחזוקה)</text>
+
+  <!-- הערות -->
+  <rect x="60" y="805" width="1280" height="80" rx="8" fill="#FBE5D6" stroke="#C55A11"/>
+  <text x="1320" y="830" text-anchor="start" font-size="14" font-weight="bold" fill="#843C0C">מה לא נדרש לפי החוברת (לאמת בהבהרות):</text>
+  <text x="1320" y="852" text-anchor="start" font-size="13" fill="#843C0C">• אין רשת ארגונית בין האתרים (VPN / MPLS / Metro) ואין חיבור לאתר מרכזי – כל אתר יוצא לאינטרנט בנפרד.  • כיסוי Wi-Fi: נתב אחד לאתר – לא נקודות גישה נוספות (שאלת הבהרה 9).</text>
+  <text x="1320" y="874" text-anchor="start" font-size="13" fill="#843C0C">• רשימת האתרים והכתובות לא פורסמה (שאלה 6). • שני זוכים: הזול מקבל את רוב האתרים; העירייה רשאית לחבר אתר גם דרך ספק אחר.</text>
+</svg>
+</body>
+</html>
