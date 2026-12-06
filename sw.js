@@ -1,4 +1,4 @@
-const CACHE = 'hot-crm-v19';   // v19: ערכת נושא כהה-Motion למסכי העבודה (שדה-זרימה + זוהר נודד) + מסגרת HUD; activate עדיין מכריח רענון אוטומטי
+const CACHE = 'hot-crm-v20';   // v20: רכיבי reel בכהה — pill-מגמה (↗%), פס-התקדמות זוהר, מתג; showcase בדשבורד (KPI פגישות + אריחי ברוך הבא)
 const META_CACHE = 'hot-crm-meta';
 const ASSETS = ['./manifest.json', './office-bg.jpg', './mountains-bg.mp4', './icon-192.png', './icon-512.png', './badge-96.png'];
 
