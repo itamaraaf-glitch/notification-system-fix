@@ -1,4 +1,4 @@
-const CACHE = 'hot-crm-v20';   // v20: רכיבי reel בכהה — pill-מגמה (↗%), פס-התקדמות זוהר, מתג; showcase בדשבורד (KPI פגישות + אריחי ברוך הבא)
+const CACHE = 'hot-crm-v21';   // v21: רולאאוט reel לכל המערכת — פסי התקדמות מאוחדים לפיל זוהר (שכר/יעדים/אחוזי עסקאות)
 const META_CACHE = 'hot-crm-meta';
 const ASSETS = ['./manifest.json', './office-bg.jpg', './mountains-bg.mp4', './icon-192.png', './icon-512.png', './badge-96.png'];
 
