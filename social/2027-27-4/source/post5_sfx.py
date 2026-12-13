@@ -48,8 +48,8 @@ for b in np.arange(4.6,9.3,.75):
     add(impact(.32,.18),b);add(impact(.2,.15),b+.18)
 # footsteps synced to the stride
 k=1
-while k/0.95<14.8:
-    st=k/0.95;add(stepf(1.0*(0.6 if st>9.4 else 1)),st,1,.15*(-1)**k);k+=1
+while k/1.8<14.8:
+    st=k/1.8;add(stepf(.8*(0.6 if st>9.4 else 1)*(1 if k%2 else .85)),st,1,.15*(-1)**k);k+=1
 # year flip: glitch + flash impact
 add(glitch(.7),1.7,.7);add(impact(.9),2.05);add(shimmer(2.2,1318),2.05,.8)
 # text reveal swells

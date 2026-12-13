@@ -38,7 +38,7 @@ html,body{margin:0;padding:0;background:#000}
 </head>
 <body>
 <div id="stage">
-  <div id="bg"><div id="plate"></div><div id="man"><div class="ml" id="legs"></div><div class="ml" id="upper"></div></div></div>
+  <div id="bg"><div id="plate"></div><canvas id="floor" width="1080" height="1620" style="position:absolute;inset:0"></canvas><div id="man"><canvas id="mancv" width="1024" height="1536" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div></div>
   <div id="shade"></div>
   <canvas id="fx" width="1080" height="1620"></canvas>
   <canvas id="dust" width="1080" height="1620" style="position:absolute;inset:0"></canvas>
@@ -52,6 +52,7 @@ html,body{margin:0;padding:0;background:#000}
   <div class="line" id="end2">מאחלים לכם <bdi class="w" dir="ltr">HOT Business &amp; Cybiz</bdi></div>
   <div id="fade"></div>
 </div>
+<script src="rig/rig.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -71,12 +72,13 @@ window.setT=function(t){
   $('bg').style.filter=`blur(${blur}px) brightness(${0.55+0.45*ease(lin(t,3.6,9))})`;
   $('shade').style.opacity = 0.55*(1-ease(lin(t,3.8,9.5)));
   // walking: forward drift, stride (legs open/close), body bob, slight lean
-  const wf=0.95, ph=2*Math.PI*wf*t, p=(Math.cos(ph)+1)/2;   // p=1 legs apart, 0 passing
   const walkX=-70+150*(t/15);
-  const bob=-9*(1-p);
-  $('man').style.transform=`translate(${walkX}px,${bob}px) rotate(${0.6*Math.sin(ph*2)}deg)`;
-  $('legs').style.transform=`scaleX(${0.80+0.20*p}) scaleY(${1-0.025*p})`;
-
+  $('man').style.transform=`translate(${walkX}px,0px)`;
+  const mc=$('mancv').getContext('2d');mc.clearRect(0,0,1024,1536);RIG.draw(mc,t*0.9);
+  // floor reflections slide back at the stance-foot speed (tracking shot)
+  const fc=$('floor').getContext('2d');fc.clearRect(0,0,1080,1620);
+  for(let i=0;i<26;i++){const y=1318+((i*37)%300),len=60+(i*53)%220,sp=440;let x=((i*331)-t*sp)%(1500);if(x<-300)x+=1500;
+    const g=fc.createLinearGradient(x,0,x+len,0);const c=i%4?'54,198,240':'255,170,80';g.addColorStop(0,`rgba(${c},0)`);g.addColorStop(.5,`rgba(${c},${.10+.06*(i%3)})`);g.addColorStop(1,`rgba(${c},0)`);fc.fillStyle=g;fc.fillRect(x,y,len,2+(i%3));}
   // streaks
   ctx.clearRect(0,0,1080,1620);
   const sa = lin(t,0,1)*(1-lin(t,9,11.5));
