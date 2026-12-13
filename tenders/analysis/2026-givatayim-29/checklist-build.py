@@ -134,5 +134,104 @@ for txt, fc, bg in [('מוכן', '006100', 'C6EFCE'), ('בתהליך', '9C5700',
     s.conditional_formatting.add('B13', FormulaRule(formula=[f'LEFT(B13,{len(txt)})="{txt}"'], stopIfTrue=True,
                                                     font=Font(name=F, bold=True, color=fc), fill=PatternFill('solid', fgColor=bg)))
 s.column_dimensions['B'].width = 24
+
+# ------------------------------------------------------------------ מסמכים להגשה – מעקב לפי שלב
+# (קובץ ב-ZIP, מסמך, למלא?, לחתום?, אימות עו"ד?, להעלות?, אחראי, תאריך יעד, הערה)
+DOCS = [
+    ('נספחים – טפסים שלנו', None),
+    ('07', 'נספח ה\'1 – התחייבות לשירות בחירום', 1, 1, 0, 1, 'מחלקת המכרזים', D(31, 12), 'אישור מפעל חיוני – לחדש ל-2027'),
+    ('08', 'נספח ה\'2 – התחייבות לשמירת סודיות', 1, 1, 0, 1, 'מחלקת המכרזים', D(4, 1, 2027), ''),
+    ('09', 'נספח ה\'3 – הצהרה על העדר ניגוד עניינים', 1, 1, 0, 1, 'מחלקת המכרזים', D(4, 1, 2027), ''),
+    ('10', 'נספח ה\'4 – תצהיר עסקאות גופים ציבוריים', 1, 1, 1, 1, 'מחלקת המכרזים', D(4, 1, 2027), 'במערכת: קריאה וחתימה'),
+    ('11', 'נספח ה\'5 – הצהרה על העדר קרבה', 1, 1, 0, 1, 'מחלקת המכרזים', D(4, 1, 2027), 'במערכת: קריאה וחתימה. סעיף 3.4 מפנה ל-ה\'3 – לחתום על שניהם'),
+    ('12', 'נספח ה\'6 – פרטי המציע וניסיון (תנאי סף 3.2, 3.3) + המלצות', 1, 1, 1, 1, 'מכירות + מחלקת המכרזים', D(28, 12), 'תנאי סף'),
+    ('13', 'נספח ו\' – כתב הצעה והצעת מחיר', 1, 1, 0, 1, 'כספים + מחלקת המכרזים', D(31, 12), 'אחרי Go / No-Go (29.12)'),
+    ('14', 'נספח ז\' – פרטיות ואבטחת מידע', 1, 1, 0, 1, 'מחלקת המכרזים', D(4, 1, 2027), ''),
+    ('מסמכי המכרז – לחתום בכל עמוד', None),
+    ('01', 'נספח א\' – נוהל תנאי המכרז', 0, 1, 0, 1, 'מחלקת המכרזים', D(4, 1, 2027), ''),
+    ('02', 'נספח ב\' – חוזה (ראשי תיבות + חתימה מלאה)', 0, 1, 0, 1, 'מחלקת המכרזים', D(4, 1, 2027), ''),
+    ('03', 'נספח ב\'1 – מפרט', 0, 1, 0, 1, 'מחלקת המכרזים', D(4, 1, 2027), ''),
+    ('04', 'נספח ג\' – הוראות ביטוח', 0, 1, 0, 1, 'מחלקת המכרזים', D(4, 1, 2027), ''),
+    ('—', 'תשובות העירייה לשאלות ההבהרה', 0, 1, 0, 1, 'מחלקת המכרזים', D(4, 1, 2027), 'כשיפורסמו'),
+    ('מסמכי חברה – על שם הישות המגישה', None),
+    ('—', 'רישיונות משרד התקשורת (שדה "תעודות השכלה / רישיונות")', 0, 0, 0, 1, 'רגולציה', D(17, 12), 'תנאי סף 3.1'),
+    ('—', 'תעודת התאגדות / עוסק מורשה + אישור מורשי חתימה', 0, 0, 1, 1, 'כספים + מחלקת המכרזים', D(24, 12), 'נסח – הוט טלקום בע"מ'),
+    ('—', 'אישור בתוקף על ניהול פנקסי חשבונות', 0, 0, 0, 1, 'כספים', D(24, 12), 'חסר'),
+    ('—', 'אישור ניכוי מס במקור', 0, 0, 0, 1, 'כספים', D(24, 12), 'יש – שותפות מוגבלת, עד 31.3.2027'),
+    ('—', 'אישור לפי חוק עסקאות גופים ציבוריים', 0, 0, 0, 1, 'כספים', D(24, 12), 'חסר'),
+    ('—', 'פרופיל חברה', 1, 0, 0, 1, 'מכירות', D(24, 12), ''),
+    ('—', 'קורות חיים (מנהל תיק לקוח / פרויקט)', 1, 0, 0, 1, 'מכירות + מוקד', D(24, 12), ''),
+    ('—', 'רישיון עסק (רשות)', 0, 0, 0, 1, 'מחלקת המכרזים', D(24, 12), 'אם קיים'),
+]
+m = wb.create_sheet('מסמכים להגשה', 0)
+m.sheet_view.rightToLeft = True
+mh = [('קובץ ב-ZIP', 8), ('מסמך', 46), ('מולא', 10), ('נחתם', 10), ('אומת עו"ד', 10), ('הועלה למערכת', 11),
+      ('מצב המסמך', 14), ('אחראי', 20), ('תאריך יעד', 12), ('מול היעד', 13), ('הערות', 36)]
+m['A1'] = 'גבעתיים 29/2026 – מסמכים להגשה: בוצע / לא בוצע לפי שלב'
+m['A1'].font = TITLE
+m['A2'] = 'בכל שלב לבחור "בוצע" / "לא בוצע". אפור "—" = השלב לא נדרש למסמך. כל מסמך בנפרד, עד 2.5MB. הגשה: 7.1.2027 עד 12:00.'
+m['A2'].font = Font(name=F, color='C00000')
+for i, (t, w) in enumerate(mh):
+    c = m.cell(row=4, column=1 + i, value=t)
+    c.font, c.fill, c.border, c.alignment = HDR, HFILL, BOX, Alignment(wrap_text=True, horizontal='center', vertical='center')
+    m.column_dimensions[c.column_letter].width = w
+m.row_dimensions[4].height = 30
+dv2 = DataValidation(type='list', formula1='"בוצע,לא בוצע"', allow_blank=True)
+m.add_data_validation(dv2)
+GREY = PatternFill('solid', fgColor='E7E6E6')
+r = 5
+m_first = r
+for row in DOCS:
+    if row[1] is None:
+        m.cell(row=r, column=1, value=row[0]).font = BOLD
+        for col in range(1, 12):
+            m.cell(row=r, column=col).fill = SEC
+            m.cell(row=r, column=col).border = BOX
+        m.merge_cells(start_row=r, start_column=1, end_row=r, end_column=11)
+        r += 1
+        continue
+    f_, doc, need_fill, need_sign, need_law, need_up, owner, due, note = row
+    m.cell(row=r, column=1, value=f_).alignment = CEN
+    m.cell(row=r, column=2, value=doc).alignment = WRAP
+    for k, need in enumerate((need_fill, need_sign, need_law, need_up)):
+        c = m.cell(row=r, column=3 + k)
+        c.alignment = CEN
+        if need:
+            c.value, c.fill, c.font = 'לא בוצע', YEL, BLUE
+            dv2.add(c.coordinate)
+        else:
+            c.value, c.fill = '—', GREY
+    m.cell(row=r, column=7, value=f'=IF(COUNTIF(C{r}:F{r},"לא בוצע")=0,"בוצע",IF(COUNTIF(C{r}:F{r},"בוצע")=0,"לא בוצע","בטיפול"))').alignment = CEN
+    m.cell(row=r, column=8, value=owner).alignment = WRAP
+    m.cell(row=r, column=9, value=due).number_format = 'dd/mm/yyyy'
+    m.cell(row=r, column=10, value=f'=IF(G{r}="בוצע","בוצע",IF(TODAY()>I{r},"באיחור",IF(I{r}-TODAY()<=3,"קרוב ליעד","בזמן")))').alignment = CEN
+    m.cell(row=r, column=11, value=note).alignment = WRAP
+    for col in range(1, 12):
+        m.cell(row=r, column=col).border = BOX
+    m.row_dimensions[r].height = 28
+    r += 1
+m_last = r - 1
+for rng, col, rules in [(f'C{m_first}:F{m_last}', 'C', [('בוצע', '006100', 'C6EFCE'), ('לא בוצע', '9C0006', 'FFC7CE')]),
+                        (f'G{m_first}:G{m_last}', 'G', [('בוצע', '006100', 'C6EFCE'), ('בטיפול', '9C5700', 'FFEB9C'), ('לא בוצע', '9C0006', 'FFC7CE')]),
+                        (f'J{m_first}:J{m_last}', 'J', [('בוצע', '006100', 'C6EFCE'), ('קרוב ליעד', '9C5700', 'FFEB9C'), ('באיחור', 'FFFFFF', 'C00000')])]:
+    for txt, fc, bg in rules:
+        m.conditional_formatting.add(rng, FormulaRule(formula=[f'{col}{m_first}="{txt}"'], stopIfTrue=True,
+                                                      font=Font(name=F, bold=True, color=fc), fill=PatternFill('solid', fgColor=bg)))
+r += 1
+m.cell(row=r, column=2, value='סיכום').font = TITLE
+MS = f'G{m_first}:G{m_last}'
+for k, (lab, f_) in enumerate([('מסמכים', f'=COUNTIF({MS},"בוצע")+COUNTIF({MS},"בטיפול")+COUNTIF({MS},"לא בוצע")'),
+                               ('בוצע', f'=COUNTIF({MS},"בוצע")'), ('בטיפול', f'=COUNTIF({MS},"בטיפול")'),
+                               ('לא בוצע', f'=COUNTIF({MS},"לא בוצע")'), ('באיחור', f'=COUNTIF(J{m_first}:J{m_last},"באיחור")'),
+                               ('אחוז השלמה', None)]):
+    rr = r + 1 + k
+    m.cell(row=rr, column=2, value=lab).font = BOLD
+    c = m.cell(row=rr, column=3, value=f_ if f_ else f'=IF(C{r + 1}>0,C{r + 2}/C{r + 1},0)')
+    c.border = BOX
+    if lab == 'אחוז השלמה':
+        c.number_format = '0%'
+m.freeze_panes = 'C5'
+wb.active = 0
+
 wb.save(OUT)
 print('saved', OUT, n, 'tasks')
