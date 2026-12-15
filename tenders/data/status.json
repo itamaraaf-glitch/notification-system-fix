@@ -1,17 +1,6 @@
 {
-  "generatedAt": "2026-12-14T06:06:07.878Z",
+  "generatedAt": "2026-12-15T12:29:10.032Z",
   "sources": [
-    {
-      "id": "iroads",
-      "name": "נתיבי ישראל",
-      "category": "תשתיות",
-      "ok": false,
-      "scanned": 0,
-      "count": 0,
-      "error": "www.iroads.co.il/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D/%D — HTTP 403",
-      "ms": 1374,
-      "searchUrl": "https://www.iroads.co.il/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D/"
-    },
     {
       "id": "nta",
       "name": "נת\"ע – נתיבי תחבורה עירוניים",
@@ -20,8 +9,19 @@
       "scanned": 0,
       "count": 0,
       "error": "www.nta.co.il/tenders/ — HTTP 403",
-      "ms": 1595,
+      "ms": 1162,
       "searchUrl": "https://www.nta.co.il/tenders/"
+    },
+    {
+      "id": "iroads",
+      "name": "נתיבי ישראל",
+      "category": "תשתיות",
+      "ok": false,
+      "scanned": 0,
+      "count": 0,
+      "error": "www.iroads.co.il/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D/%D — HTTP 403",
+      "ms": 1351,
+      "searchUrl": "https://www.iroads.co.il/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D/"
     },
     {
       "id": "iec",
@@ -30,7 +30,7 @@
       "ok": true,
       "scanned": 0,
       "count": 0,
-      "ms": 1747,
+      "ms": 1633,
       "warn": "",
       "searchUrl": "https://www.iec.co.il/content/suppliers/tenders-and-decisions/tenders/active-tenders"
     },
@@ -42,7 +42,7 @@
       "scanned": 0,
       "count": 0,
       "error": "www.transisrael.co.il/Tenders — HTTP 403",
-      "ms": 1037,
+      "ms": 1092,
       "searchUrl": "https://www.transisrael.co.il/Tenders?currentView=1"
     },
     {
@@ -52,37 +52,31 @@
       "ok": true,
       "scanned": 632,
       "count": 0,
-      "ms": 2503,
+      "ms": 2300,
       "warn": "",
       "searchUrl": "https://www.tel-aviv.gov.il/AuctionAndCareers/Pages/AuctionAndCareers.aspx"
+    },
+    {
+      "id": "muni-haifa",
+      "name": "עיריית חיפה",
+      "category": "רשויות מקומיות",
+      "ok": false,
+      "scanned": 0,
+      "count": 0,
+      "error": "HTTP 482",
+      "ms": 2538,
+      "searchUrl": "https://www.haifa.muni.il/"
     },
     {
       "id": "muni-nes-ziona",
       "name": "עיריית נס ציונה",
       "category": "רשויות מקומיות",
-      "ok": true,
-      "scanned": 855,
+      "ok": false,
+      "scanned": 0,
       "count": 0,
-      "ms": 2170,
-      "warn": "",
-      "discovered": [
-        "https://www.nzc.org.il/bids/"
-      ],
+      "error": "HTTP 403",
+      "ms": 1977,
       "searchUrl": "https://www.nzc.org.il/"
-    },
-    {
-      "id": "muni-drom-hasharon",
-      "name": "מועצה אזורית דרום השרון",
-      "category": "רשויות מקומיות",
-      "ok": true,
-      "scanned": 636,
-      "count": 2,
-      "ms": 935,
-      "warn": "",
-      "discovered": [
-        "https://www.dsharon.org.il/bids/#bids_3"
-      ],
-      "searchUrl": "https://www.dsharon.org.il/"
     },
     {
       "id": "rail",
@@ -92,37 +86,30 @@
       "scanned": 0,
       "count": 0,
       "error": "HTTP 403",
-      "ms": 258,
+      "ms": 187,
       "searchUrl": "https://www.rail.co.il/"
+    },
+    {
+      "id": "muni-drom-hasharon",
+      "name": "מועצה אזורית דרום השרון",
+      "category": "רשויות מקומיות",
+      "ok": false,
+      "scanned": 0,
+      "count": 0,
+      "error": "HTTP 403",
+      "ms": 1932,
+      "searchUrl": "https://www.dsharon.org.il/"
     },
     {
       "id": "muni-emek-yizrael",
       "name": "מועצה אזורית עמק יזרעאל",
       "category": "רשויות מקומיות",
-      "ok": true,
-      "scanned": 199,
+      "ok": false,
+      "scanned": 0,
       "count": 0,
-      "ms": 1405,
-      "warn": "",
-      "discovered": [
-        "https://www.eyz.org.il/bids/"
-      ],
+      "error": "HTTP 403",
+      "ms": 1962,
       "searchUrl": "https://www.eyz.org.il/"
-    },
-    {
-      "id": "muni-haifa",
-      "name": "עיריית חיפה",
-      "category": "רשויות מקומיות",
-      "ok": true,
-      "scanned": 416,
-      "count": 0,
-      "ms": 7294,
-      "warn": "",
-      "discovered": [
-        "https://www.haifa.muni.il/city-and-muni/legaladvice/contracts-and-tenders/",
-        "https://www.haifa.muni.il/resident-service/jobs/supplier-auctions/"
-      ],
-      "searchUrl": "https://www.haifa.muni.il/"
     },
     {
       "id": "mekorot",
@@ -132,7 +119,7 @@
       "scanned": 0,
       "count": 0,
       "error": "HTTP 403",
-      "ms": 950,
+      "ms": 830,
       "searchUrl": "https://www.mekorot.co.il/"
     },
     {
@@ -142,8 +129,8 @@
       "ok": false,
       "scanned": 0,
       "count": 0,
-      "error": "HTTP 403",
-      "ms": 578,
+      "error": "לא נמצא קישור לעמוד מכרזים בדף הבית",
+      "ms": 2041,
       "searchUrl": "https://www.haifaport.co.il/"
     },
     {
@@ -154,19 +141,8 @@
       "scanned": 0,
       "count": 0,
       "error": "HTTP 403",
-      "ms": 281,
+      "ms": 139,
       "searchUrl": "https://www.israelpost.co.il/"
-    },
-    {
-      "id": "ashdod-port",
-      "name": "נמל אשדוד",
-      "category": "חברות ממשלתיות וגופים גדולים",
-      "ok": false,
-      "scanned": 0,
-      "count": 0,
-      "error": "fetch failed (ECONNRESET)",
-      "ms": 3293,
-      "searchUrl": "https://www.ashdodport.co.il/"
     },
     {
       "id": "bituach-leumi",
@@ -175,7 +151,7 @@
       "ok": true,
       "scanned": 191,
       "count": 0,
-      "ms": 1362,
+      "ms": 2675,
       "warn": "",
       "discovered": [
         "https://www.btl.gov.il/About/tenders/Pages/default.aspx"
@@ -190,50 +166,41 @@
       "scanned": 0,
       "count": 0,
       "error": "HTTP 403",
-      "ms": 477,
+      "ms": 287,
       "searchUrl": "https://www.clalit.co.il/"
     },
     {
       "id": "tau",
       "name": "אוניברסיטת תל אביב",
       "category": "מוסדות אקדמיים",
-      "ok": true,
-      "scanned": 119,
+      "ok": false,
+      "scanned": 0,
       "count": 0,
-      "ms": 1445,
-      "warn": "",
-      "discovered": [
-        "https://www.tau.ac.il/bidding"
-      ],
+      "error": "HTTP 403",
+      "ms": 1482,
       "searchUrl": "https://www.tau.ac.il/"
     },
     {
-      "id": "huji",
-      "name": "האוניברסיטה העברית",
-      "category": "מוסדות אקדמיים",
-      "ok": true,
-      "scanned": 2,
+      "id": "ports",
+      "name": "חברת נמלי ישראל",
+      "category": "חברות ממשלתיות וגופים גדולים",
+      "ok": false,
+      "scanned": 0,
       "count": 0,
-      "ms": 4243,
-      "warn": "",
-      "discovered": [
-        "https://tenders.huji.ac.il/"
-      ],
-      "searchUrl": "https://www.huji.ac.il/"
+      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "ms": 22973,
+      "searchUrl": "https://www.israports.co.il/"
     },
     {
-      "id": "weizmann",
-      "name": "מכון ויצמן למדע",
-      "category": "מוסדות אקדמיים",
-      "ok": true,
-      "scanned": 27,
+      "id": "ashdod-port",
+      "name": "נמל אשדוד",
+      "category": "חברות ממשלתיות וגופים גדולים",
+      "ok": false,
+      "scanned": 0,
       "count": 0,
-      "ms": 2339,
-      "warn": "",
-      "discovered": [
-        "https://www.weizmann.ac.il/michrazim/"
-      ],
-      "searchUrl": "https://www.weizmann.ac.il/"
+      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "ms": 22926,
+      "searchUrl": "https://www.ashdodport.co.il/"
     },
     {
       "id": "openu",
@@ -242,7 +209,7 @@
       "ok": true,
       "scanned": 8,
       "count": 0,
-      "ms": 3029,
+      "ms": 901,
       "warn": "",
       "discovered": [
         "https://www.openu.ac.il/bid/"
@@ -250,17 +217,25 @@
       "searchUrl": "https://www.openu.ac.il/"
     },
     {
+      "id": "weizmann",
+      "name": "מכון ויצמן למדע",
+      "category": "מוסדות אקדמיים",
+      "ok": false,
+      "scanned": 0,
+      "count": 0,
+      "error": "לא נמצא קישור לעמוד מכרזים בדף הבית",
+      "ms": 3043,
+      "searchUrl": "https://www.weizmann.ac.il/"
+    },
+    {
       "id": "sapir",
       "name": "המכללה האקדמית ספיר",
       "category": "מוסדות אקדמיים",
-      "ok": true,
-      "scanned": 109,
+      "ok": false,
+      "scanned": 0,
       "count": 0,
-      "ms": 3282,
-      "warn": "",
-      "discovered": [
-        "https://www.sapir.ac.il/tenders"
-      ],
+      "error": "לא נמצא קישור לעמוד מכרזים בדף הבית",
+      "ms": 1075,
       "searchUrl": "https://www.sapir.ac.il/"
     },
     {
@@ -270,7 +245,7 @@
       "ok": true,
       "scanned": 137,
       "count": 0,
-      "ms": 1541,
+      "ms": 1289,
       "warn": "",
       "discovered": [
         "https://www.afeka.ac.il/about-afeka/general-information/tenders/"
@@ -284,7 +259,7 @@
       "ok": true,
       "scanned": 93,
       "count": 0,
-      "ms": 1347,
+      "ms": 1181,
       "warn": "",
       "discovered": [
         "https://www.hit.ac.il/tenders/"
@@ -299,7 +274,7 @@
       "scanned": 0,
       "count": 0,
       "error": "לא נמצא קישור לעמוד מכרזים בדף הבית",
-      "ms": 711,
+      "ms": 402,
       "searchUrl": "https://www.shenkar.ac.il/"
     },
     {
@@ -309,7 +284,7 @@
       "ok": true,
       "scanned": 214,
       "count": 0,
-      "ms": 1218,
+      "ms": 1246,
       "warn": "",
       "discovered": [
         "https://w3.braude.ac.il/about/tenders/"
@@ -323,7 +298,7 @@
       "ok": true,
       "scanned": 105,
       "count": 0,
-      "ms": 775,
+      "ms": 466,
       "warn": "",
       "discovered": [
         "https://www.jce.ac.il/tenders"
@@ -338,19 +313,8 @@
       "scanned": 0,
       "count": 0,
       "error": "HTTP 403",
-      "ms": 1062,
+      "ms": 1129,
       "searchUrl": "https://www.telhai.ac.il/"
-    },
-    {
-      "id": "ports",
-      "name": "חברת נמלי ישראל",
-      "category": "חברות ממשלתיות וגופים גדולים",
-      "ok": false,
-      "scanned": 0,
-      "count": 0,
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "ms": 22183,
-      "searchUrl": "https://www.israports.co.il/"
     },
     {
       "id": "yvc",
@@ -359,12 +323,23 @@
       "ok": true,
       "scanned": 163,
       "count": 0,
-      "ms": 1779,
+      "ms": 3485,
       "warn": "",
       "discovered": [
         "https://www.yvc.ac.il/tender/"
       ],
       "searchUrl": "https://www.yvc.ac.il/"
+    },
+    {
+      "id": "huji",
+      "name": "האוניברסיטה העברית",
+      "category": "מוסדות אקדמיים",
+      "ok": false,
+      "scanned": 0,
+      "count": 0,
+      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "ms": 23885,
+      "searchUrl": "https://www.huji.ac.il/"
     },
     {
       "id": "levinsky",
@@ -374,8 +349,30 @@
       "scanned": 0,
       "count": 0,
       "error": "לא נמצא קישור לעמוד מכרזים בדף הבית",
-      "ms": 548,
+      "ms": 163,
       "searchUrl": "https://www.smkb.ac.il/"
+    },
+    {
+      "id": "hac",
+      "name": "הדסה האקדמית ירושלים",
+      "category": "מוסדות אקדמיים",
+      "ok": false,
+      "scanned": 0,
+      "count": 0,
+      "error": "לא נמצא קישור לעמוד מכרזים בדף הבית",
+      "ms": 2024,
+      "searchUrl": "https://www.hac.ac.il/"
+    },
+    {
+      "id": "muni-modiin",
+      "name": "עיריית מודיעין-מכבים-רעות",
+      "category": "רשויות מקומיות",
+      "ok": false,
+      "scanned": 0,
+      "count": 0,
+      "error": "HTTP 403",
+      "ms": 1336,
+      "searchUrl": "https://www.modiin.muni.il/"
     },
     {
       "id": "muni-yehud-monosson",
@@ -384,41 +381,12 @@
       "ok": true,
       "scanned": 31,
       "count": 0,
-      "ms": 1212,
+      "ms": 4640,
       "warn": "",
       "discovered": [
         "https://yehud-monosson.muni.il/%d7%9e%d7%9b%d7%a8%d7%96%d7%99%d7%9d-%d7%95%d7%93%d7%a8%d7%95%d7%a9%d7%99%d7%9d/"
       ],
       "searchUrl": "https://www.yehud-monosson.muni.il/"
-    },
-    {
-      "id": "muni-modiin",
-      "name": "עיריית מודיעין-מכבים-רעות",
-      "category": "רשויות מקומיות",
-      "ok": true,
-      "scanned": 1,
-      "count": 0,
-      "ms": 1810,
-      "warn": "",
-      "discovered": [
-        "https://www.modiin.muni.il/bids"
-      ],
-      "searchUrl": "https://www.modiin.muni.il/"
-    },
-    {
-      "id": "hac",
-      "name": "הדסה האקדמית ירושלים",
-      "category": "מוסדות אקדמיים",
-      "ok": true,
-      "scanned": 255,
-      "count": 0,
-      "ms": 6541,
-      "warn": "www.jmc.ac.il/%D7%A2%D7%9C-%D7%94%D7%9E%D7%A8%D7%9B%D — HTTP 404",
-      "discovered": [
-        "https://www.jmc.ac.il/%D7%A2%D7%9C-%D7%94%D7%9E%D7%A8%D7%9B%D7%96/%D7%93%D7%A8%D7%95%D7%A9%D7%99%D7%9D-%D7%95%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D/%D7%A7%D7%95%D7%9C-%D7%A7%D7%95%D7%A8%D7%90-%D7%9C%D7%9E%D7%99%D7%A0%D7%95%D7%99-%D7%9E%D7%A9%D7%A0%D7%94-%D7%9C%D7%A0%D7%A9%D7%99%D7%90%D7%94-%D7%9C%D7%A2%D7%A0%D7%99%D7%99%D7%A0%D7%99%D7%9D-%D7%90%D7%A7%D7%93%D7%9E%D7%99%D7%99%D7%9D/",
-        "https://www.jmc.ac.il/%D7%A2%D7%9C-%D7%94%D7%9E%D7%A8%D7%9B%D7%96/%D7%93%D7%A8%D7%95%D7%A9%D7%99%D7%9D-%D7%95%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D/%D7%93%D7%A8%D7%95%D7%A9%D7%99%D7%9D-%D7%91%D7%9E%D7%9B%D7%9C%D7%9C%D7%94/"
-      ],
-      "searchUrl": "https://www.hac.ac.il/"
     },
     {
       "id": "muni-brener",
@@ -428,7 +396,7 @@
       "scanned": 0,
       "count": 0,
       "error": "HTTP 403",
-      "ms": 123,
+      "ms": 335,
       "searchUrl": "https://www.brener.org.il/"
     },
     {
@@ -436,9 +404,9 @@
       "name": "עיריית רמת השרון",
       "category": "רשויות מקומיות",
       "ok": true,
-      "scanned": 147,
+      "scanned": 148,
       "count": 0,
-      "ms": 2586,
+      "ms": 2751,
       "warn": "",
       "discovered": [
         "https://ramat-hasharon.muni.il/all-tenders/#tab_2"
@@ -449,14 +417,11 @@
       "id": "muni-golan",
       "name": "מועצה אזורית גולן",
       "category": "רשויות מקומיות",
-      "ok": true,
-      "scanned": 136,
+      "ok": false,
+      "scanned": 0,
       "count": 0,
-      "ms": 812,
-      "warn": "",
-      "discovered": [
-        "https://www.golan.org.il/he/bids/"
-      ],
+      "error": "HTTP 403",
+      "ms": 2060,
       "searchUrl": "https://www.golan.org.il/"
     },
     {
@@ -464,9 +429,9 @@
       "name": "מועצה אזורית גליל עליון",
       "category": "רשויות מקומיות",
       "ok": true,
-      "scanned": 351,
+      "scanned": 354,
       "count": 0,
-      "ms": 1013,
+      "ms": 898,
       "warn": "",
       "discovered": [
         "https://www.galil-elion.org.il/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D-2021"
@@ -481,36 +446,19 @@
       "scanned": 0,
       "count": 0,
       "error": "HTTP 403",
-      "ms": 152,
+      "ms": 233,
       "searchUrl": "https://www.lachish.org.il/"
     },
     {
       "id": "muni-sng",
       "name": "מועצה אזורית שער הנגב",
       "category": "רשויות מקומיות",
-      "ok": true,
-      "scanned": 125,
+      "ok": false,
+      "scanned": 0,
       "count": 0,
-      "ms": 660,
-      "warn": "",
-      "discovered": [
-        "https://www.sng.org.il/bids/"
-      ],
+      "error": "HTTP 403",
+      "ms": 1789,
       "searchUrl": "https://www.sng.org.il/"
-    },
-    {
-      "id": "muni-azor",
-      "name": "מועצת אזור",
-      "category": "רשויות מקומיות",
-      "ok": true,
-      "scanned": 178,
-      "count": 0,
-      "ms": 809,
-      "warn": "",
-      "discovered": [
-        "https://www.azor.muni.il/bids/"
-      ],
-      "searchUrl": "https://www.azor.muni.il/"
     },
     {
       "id": "muni-zy1882",
@@ -520,8 +468,33 @@
       "scanned": 0,
       "count": 0,
       "error": "HTTP 403",
-      "ms": 99,
+      "ms": 40,
       "searchUrl": "https://www.zy1882.co.il/"
+    },
+    {
+      "id": "muni-azor",
+      "name": "מועצת אזור",
+      "category": "רשויות מקומיות",
+      "ok": false,
+      "scanned": 0,
+      "count": 0,
+      "error": "HTTP 403",
+      "ms": 1969,
+      "searchUrl": "https://www.azor.muni.il/"
+    },
+    {
+      "id": "muni-abugosh",
+      "name": "מועצת אבו גוש",
+      "category": "רשויות מקומיות",
+      "ok": true,
+      "scanned": 49,
+      "count": 1,
+      "ms": 1324,
+      "warn": "",
+      "discovered": [
+        "https://abugosh.muni.il/he/category/%D7%9E%D7%9B%D7%A8%D7%96/"
+      ],
+      "searchUrl": "https://www.abugosh.muni.il/"
     },
     {
       "id": "muni-kadima-zoran",
@@ -530,7 +503,7 @@
       "ok": true,
       "scanned": 299,
       "count": 0,
-      "ms": 1880,
+      "ms": 2114,
       "warn": "",
       "discovered": [
         "https://www.kadima-zoran.muni.il/tender/"
@@ -541,14 +514,11 @@
       "id": "muni-hevel-yavne",
       "name": "מועצה אזורית חבל יבנה",
       "category": "רשויות מקומיות",
-      "ok": true,
-      "scanned": 297,
+      "ok": false,
+      "scanned": 0,
       "count": 0,
-      "ms": 716,
-      "warn": "",
-      "discovered": [
-        "https://www.hevel-yavne.org.il/bids/"
-      ],
+      "error": "HTTP 403",
+      "ms": 1769,
       "searchUrl": "https://www.hevel-yavne.org.il/"
     },
     {
@@ -558,27 +528,12 @@
       "ok": true,
       "scanned": 49,
       "count": 0,
-      "ms": 1748,
+      "ms": 1461,
       "warn": "",
       "discovered": [
         "https://www.beitdagan.muni.il/info/bids-jobs/contractor-centers/"
       ],
       "searchUrl": "https://www.beitdagan.muni.il/"
-    },
-    {
-      "id": "muni-abugosh",
-      "name": "מועצת אבו גוש",
-      "category": "רשויות מקומיות",
-      "ok": true,
-      "scanned": 82,
-      "count": 2,
-      "ms": 6164,
-      "warn": "",
-      "discovered": [
-        "https://abugosh.muni.il/he/category/%D7%9E%D7%9B%D7%A8%D7%96/",
-        "https://abugosh.muni.il/he/%d7%9e%d7%9b%d7%a8%d7%96-14-2026-%d7%a2%d7%91%d7%95%d7%93%d7%95%d7%aa-%d7%aa%d7%a9%d7%aa%d7%99%d7%aa/"
-      ],
-      "searchUrl": "https://www.abugosh.muni.il/"
     },
     {
       "id": "beitberl",
@@ -588,7 +543,7 @@
       "scanned": 0,
       "count": 0,
       "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "ms": 21592,
+      "ms": 22055,
       "searchUrl": "https://www.beitberl.ac.il/"
     },
     {
@@ -596,9 +551,9 @@
       "name": "מועצת קריית עקרון",
       "category": "רשויות מקומיות",
       "ok": true,
-      "scanned": 42,
+      "scanned": 41,
       "count": 0,
-      "ms": 752,
+      "ms": 700,
       "warn": "",
       "discovered": [
         "https://kiryat-ekron.muni.il/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D-%D7%95%D7%93%D7%A8%D7%95%D7%A9%D7%99%D7%9D/"
@@ -612,7 +567,7 @@
       "ok": true,
       "scanned": 140,
       "count": 0,
-      "ms": 909,
+      "ms": 859,
       "warn": "",
       "discovered": [
         "https://www.hofashkelon.org.il/tenders"
@@ -626,7 +581,7 @@
       "ok": true,
       "scanned": 71,
       "count": 0,
-      "ms": 1930,
+      "ms": 1581,
       "warn": "",
       "discovered": [
         "https://www.orakiva.muni.il/tenders/"
@@ -638,28 +593,14 @@
       "name": "אשכול רשויות נגב מערבי",
       "category": "רשויות מקומיות",
       "ok": true,
-      "scanned": 565,
+      "scanned": 566,
       "count": 8,
-      "ms": 594,
+      "ms": 729,
       "warn": "",
       "discovered": [
         "https://www.westnegev.org.il/services"
       ],
       "searchUrl": "https://www.westnegev.org.il/"
-    },
-    {
-      "id": "muni-sdan",
-      "name": "גוף מוניציפלי — sdan.org.il",
-      "category": "רשויות מקומיות",
-      "ok": true,
-      "scanned": 102,
-      "count": 0,
-      "ms": 895,
-      "warn": "",
-      "discovered": [
-        "https://www.sdan.org.il/bids/"
-      ],
-      "searchUrl": "https://www.sdan.org.il/"
     },
     {
       "id": "muni-harish",
@@ -668,12 +609,23 @@
       "ok": true,
       "scanned": 87,
       "count": 1,
-      "ms": 2207,
+      "ms": 2100,
       "warn": "",
       "discovered": [
         "https://www.harish.muni.il/bids"
       ],
       "searchUrl": "https://www.harish.muni.il/"
+    },
+    {
+      "id": "muni-sdan",
+      "name": "גוף מוניציפלי — sdan.org.il",
+      "category": "רשויות מקומיות",
+      "ok": false,
+      "scanned": 0,
+      "count": 0,
+      "error": "HTTP 403",
+      "ms": 1934,
+      "searchUrl": "https://www.sdan.org.il/"
     },
     {
       "id": "cluster-hamifrats",
@@ -683,36 +635,30 @@
       "scanned": 0,
       "count": 0,
       "error": "HTTP 403",
-      "ms": 1354,
+      "ms": 1226,
       "searchUrl": "https://www.hamifrats.org.il/"
-    },
-    {
-      "id": "cluster-hasharon",
-      "name": "אשכול רשויות השרון",
-      "category": "רשויות מקומיות",
-      "ok": true,
-      "scanned": 21,
-      "count": 0,
-      "ms": 2164,
-      "warn": "",
-      "discovered": [
-        "https://esharon.co.il/%d7%9e%d7%9b%d7%a8%d7%96%d7%99%d7%9d-%d7%a4%d7%a2%d7%99%d7%9c%d7%99%d7%9d/"
-      ],
-      "searchUrl": "https://www.esharon.co.il/"
     },
     {
       "id": "cluster-east-galil",
       "name": "אשכול גליל מזרחי",
       "category": "רשויות מקומיות",
-      "ok": true,
-      "scanned": 195,
+      "ok": false,
+      "scanned": 0,
       "count": 0,
-      "ms": 5993,
-      "warn": "",
-      "discovered": [
-        "https://www.eastgalil.org.il/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D"
-      ],
+      "error": "HTTP 403",
+      "ms": 1643,
       "searchUrl": "https://www.eastgalil.org.il/"
+    },
+    {
+      "id": "cluster-hasharon",
+      "name": "אשכול רשויות השרון",
+      "category": "רשויות מקומיות",
+      "ok": false,
+      "scanned": 0,
+      "count": 0,
+      "error": "HTTP 403",
+      "ms": 1896,
+      "searchUrl": "https://www.esharon.co.il/"
     },
     {
       "id": "mr-gov",
@@ -721,14 +667,14 @@
       "ok": true,
       "scanned": 1511,
       "count": 0,
-      "ms": 113655,
+      "ms": 133680,
       "warn": "",
       "searchUrl": "https://mr.gov.il/ilgstorefront/he/search/?s=TENDER"
     }
   ],
   "counts": {
     "total": 6,
-    "new": 2,
+    "new": 1,
     "open": 1,
     "closingSoon": 0,
     "byTopic": {
@@ -745,6 +691,6 @@
       "unknown": "בלי מועד ובלי סטטוס פעיל במקור",
       "archived": "בלי מועד, והקובץ הועלה לפני יותר משנה"
     },
-    "near": 9
+    "near": 19
   }
 }
