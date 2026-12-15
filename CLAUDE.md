@@ -29,6 +29,7 @@ node agent/run.js --watch=<id> --source=<id>  # Scan single source
 
 # AI Notification System & Dashboard
 npm run dashboard           # Start dashboard + API + export (http://localhost:3000/ai-dashboard.html)
+                            # Agents team (one agent per domain): http://localhost:3000/agents-dashboard.html
 npm run export-server       # Start export API server only (http://localhost:3000/export.html)
 
 # AI Autonomous Agent (standard)
@@ -173,6 +174,12 @@ The AI module adds Claude-powered analysis to notifications:
 - `AdvancedAIAnalyzer` — Adds feedback learning, trend detection, anomaly detection, context-aware analysis
 - Supports batch analysis and graceful degradation if API fails
 - Optional (enable_ai=True/False); base system works without it
+
+### Agents Team (`agents-team.js`, `agents-dashboard.html`)
+Six read-only agents, each owning one domain: notifications, tenders, scan sources, FX rate, Excel reports,
+proactive-agent decisions. A free-text Hebrew request is routed (via `agent/core/match.js` term matching) to every
+agent whose domain it touches; requests that match no domain are returned unrouted rather than guessed.
+Served by `start-dashboard.js` under `/api/agents`. Tests: `test/agents-team.test.js` (fixtures, not live data).
 
 ### Excel Export System (`export-server.js`, `export.html`)
 Dynamic report generation with 3 report types:
