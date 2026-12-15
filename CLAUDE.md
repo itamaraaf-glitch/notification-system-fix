@@ -175,11 +175,15 @@ The AI module adds Claude-powered analysis to notifications:
 - Supports batch analysis and graceful degradation if API fails
 - Optional (enable_ai=True/False); base system works without it
 
-### Agents Team (`agents-team.js`, `agents-dashboard.html`)
+### Agents Team (`agents-core.js`, `agents-team.js`, `agents-dashboard.html`)
 Six read-only agents, each owning one domain: notifications, tenders, scan sources, FX rate, Excel reports,
 proactive-agent decisions. A free-text Hebrew request is routed (via `agent/core/match.js` term matching) to every
 agent whose domain it touches; requests that match no domain are returned unrouted rather than guessed.
-Served by `start-dashboard.js` under `/api/agents`. Tests: `test/agents-team.test.js` (fixtures, not live data).
+`agents-core.js` (routing + agents, UMD) runs in Node and in the browser; on GitHub Pages the page runs the
+file-based agents (tenders, sources, FX) client-side with no server, and `serverOnly` agents (notifications,
+reports, decisions) get their handlers from `agents-team.js` when served by `start-dashboard.js` under `/api/agents`.
+`agent/core/match.js` therefore also exports to `globalThis.AgentMatch` when there is no `module`.
+Tests: `test/agents-team.test.js` (fixtures, not live data), `test/agents-core-browser.test.js` (loads the scripts as the page does).
 
 ### Excel Export System (`export-server.js`, `export.html`)
 Dynamic report generation with 3 report types:

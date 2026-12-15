@@ -27,6 +27,12 @@ npm run export-server
 
 ## 🧑‍🤝‍🧑 צוות הסוכנים
 
+**בלי שרת (מכל מקום):** https://itamaraaf-glitch.github.io/notification-system-fix/agents-dashboard.html
+— סוכני המכרזים, ניטור המקורות ושער המטבע רצים בדפדפן מהקבצים שמתפרסמים באתר.
+סוכני ההתראות, הדוחות וההחלטות מסומנים "דורש שרת מקומי", כי הם קוראים את מסד הנתונים שבמחשב.
+הכפתור "התחברות לשרת המקומי" עובר לכל ששת הסוכנים כשהשרת פועל.
+
+**עם שרת (כל הסוכנים):** `npm run dashboard`, ואז:
 ```
 http://localhost:3000/agents-dashboard.html
 ```
@@ -54,7 +60,8 @@ POST /api/agents/ask       # {"request": "...", "agent": "<id אופציונלי
 GET  /api/agents/history   # משימות אחרונות
 ```
 
-להוספת סוכן: אובייקט חדש ב-`agents-team.js` עם `id`, `name`, `role`, `terms` (מונחי התחום
+להוספת סוכן: אובייקט חדש ב-`agents-core.js` (רץ גם בדפדפן; סוכן שצריך את המחשב המקומי מסומן
+`serverOnly` ומקבל handler ב-`agents-team.js`) עם `id`, `name`, `role`, `terms` (מונחי התחום
 ומשקלם), `examples` ו-`handle()`. הבדיקות דורשות שכל דוגמה תנותב חזרה לסוכן שלה.
 
 ---
