@@ -4,6 +4,7 @@
 const express = require('express');
 const ExcelExportService = require('./excel-export-service');
 const ProactiveAIAgent = require('./ai-proactive-agent');
+const { AgentsTeam } = require('./agents-team');
 const path = require('path');
 
 const app = express();
@@ -16,6 +17,9 @@ let agent = new ProactiveAIAgent({
   decisionInterval: 30000,
   batchSize: 20
 });
+
+// צוות הסוכנים קורא את מצב הסוכן היוזם שהשרת הזה מריץ — לא מופע נפרד שלו
+const team = new AgentsTeam({ dbPath: DB_PATH, root: __dirname, proactive: agent });
 
 const { secure, HOST } = require('./server-security');
 const PORT = process.env.PORT || 3000;
@@ -160,6 +164,25 @@ app.get('/api/agent/logs', (req, res) => {
   }
 });
 
+// ============ AGENTS TEAM ENDPOINTS ============
+app.get('/api/agents', (req, res) => {
+  res.json(team.list());
+});
+
+app.get('/api/agents/history', (req, res) => {
+  const limit = Math.min(parseInt(req.query.limit) || 20, 50);
+  res.json(team.recent(limit));
+});
+
+app.post('/api/agents/ask', async (req, res) => {
+  try {
+    const { request, agent: agentId } = req.body || {};
+    res.json(await team.ask(request, agentId));
+  } catch (error) {
+    res.status(error.status || 500).json({ error: error.message });
+  }
+});
+
 // Root endpoint
 app.get('/', (req, res) => {
   res.send(`
@@ -212,6 +235,7 @@ app.get('/', (req, res) => {
         <p>שרת API פעיל ודשבורד זמין</p>
       </div>
       <div class="links">
+        <a href="/agents-dashboard.html">🧑‍🤝‍🧑 צוות הסוכנים</a>
         <a href="/ai-dashboard.html">📊 דשבורד בזמן אמת</a>
         <a href="/export.html">📁 ייצוא דוחות</a>
         <a href="/api/agent/status">📋 API Status</a>
@@ -230,6 +254,7 @@ app.listen(PORT, HOST, () => {
 🌐 שרת דשבורד: http://localhost:${PORT}
 🗄️  מסד נתונים:  ${DB_PATH}
 📊 דשבורד:     http://localhost:${PORT}/ai-dashboard.html
+🧑‍🤝‍🧑 סוכנים:     http://localhost:${PORT}/agents-dashboard.html
 📁 ייצוא:      http://localhost:${PORT}/export.html
 
 API Endpoints:
@@ -240,6 +265,9 @@ API Endpoints:
   GET  /api/agent/logs      - לוגים
   POST /api/agent/start     - הפעלת סוכן
   POST /api/agent/stop      - עצירת סוכן
+  GET  /api/agents          - צוות הסוכנים ותפקידיהם
+  POST /api/agents/ask      - בקשה לצוות (מנותבת לפי תחום)
+  GET  /api/agents/history  - משימות אחרונות
 
 Press Ctrl+C to stop server
 `);

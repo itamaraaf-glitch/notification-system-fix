@@ -146,6 +146,43 @@ test('the export endpoint returns a workbook, not an error page', async () => {
   assert.ok(buf.length > 1000);
 });
 
+test('the agents team is listed with roles', async () => {
+  const r = await get('/api/agents');
+  assert.strictEqual(r.status, 200);
+  assert.ok(r.json.length >= 5);
+  assert.ok(r.json.every((a) => a.id && a.role && typeof a.handled === 'number'));
+});
+
+test('a request to the team is routed and lands in the history', async () => {
+  const res = await fetch(`${BASE}/api/agents/ask`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ request: 'כמה התראות יש?' }),
+  });
+  assert.strictEqual(res.status, 200);
+  const task = await res.json();
+  assert.deepStrictEqual(task.results.map((x) => x.agent), ['notifications']);
+  assert.strictEqual(task.results[0].data.total, 7, 'it read the seeded database');
+  const history = (await get('/api/agents/history')).json;
+  assert.strictEqual(history[0].id, task.id);
+});
+
+test('a bad team request is a 4xx, not a crash', async () => {
+  const res = await fetch(`${BASE}/api/agents/ask`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
+  });
+  assert.strictEqual(res.status, 400);
+});
+
+test('the agents page is served and its module is not', async () => {
+  const page = await get('/agents-dashboard.html');
+  assert.strictEqual(page.status, 200);
+  assert.match(page.text, /צוות הסוכנים/);
+  for (const p of ['/api/agents', '/api/agents/ask', '/api/agents/history']) {
+    assert.ok(page.text.includes(p), `the page calls ${p}`);
+  }
+  assert.strictEqual((await get('/agents-team.js')).status, 404);
+});
+
 test('an unknown path answers rather than hanging', async () => {
   const r = await get('/api/does-not-exist');
   assert.ok(r.status >= 400, `unknown route returned ${r.status}`);

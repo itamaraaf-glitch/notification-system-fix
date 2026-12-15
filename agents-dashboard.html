@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>צוות הסוכנים - דשבורד</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: #333;
+    }
+    .container { max-width: 1400px; margin: 0 auto; }
+    .panel {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    h1 { font-size: 1.8em; }
+    h2 { font-size: 1.2em; margin-bottom: 14px; }
+    .sub { color: #666; margin-top: 4px; }
+    .pill { padding: 6px 14px; border-radius: 20px; font-weight: 600; font-size: 0.9em; }
+    .pill.on { background: #d1fae5; color: #065f46; }
+    .pill.off { background: #fee2e2; color: #991b1b; }
+    nav a { color: #667eea; font-weight: 600; text-decoration: none; margin-inline-start: 14px; }
+
+    .ask { display: flex; gap: 10px; }
+    .ask input {
+      flex: 1; padding: 14px 16px; font-size: 1.05em; border: 2px solid #e5e7eb; border-radius: 10px;
+      font-family: inherit;
+    }
+    .ask input:focus { outline: none; border-color: #667eea; }
+    button {
+      padding: 12px 22px; border: none; border-radius: 10px; font-weight: 600; cursor: pointer;
+      background: #667eea; color: white; font-family: inherit; font-size: 1em;
+    }
+    button:hover { background: #5a67d8; }
+    button:disabled { background: #a5b4fc; cursor: wait; }
+    .examples { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: #eef2ff; color: #4338ca; border-radius: 16px; padding: 5px 12px; font-size: 0.88em;
+      cursor: pointer; border: 1px solid transparent;
+    }
+    .chip:hover { border-color: #a5b4fc; }
+    .chip.static { cursor: default; background: #f3f4f6; color: #555; }
+
+    .agents { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .agent {
+      border: 2px solid #e5e7eb; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .agent.busy { border-color: #f59e0b; box-shadow: 0 0 0 3px #fef3c7; }
+    .agent.done { border-color: #10b981; }
+    .agent-head { display: flex; align-items: center; gap: 10px; }
+    .agent-icon { font-size: 2em; }
+    .agent-name { font-weight: 700; font-size: 1.1em; }
+    .agent-state { font-size: 0.8em; color: #666; }
+    .role { color: #444; font-size: 0.95em; }
+    .stats { display: flex; gap: 16px; font-size: 0.85em; color: #555; }
+    .stats b { color: #111; }
+    .last { background: #f9fafb; border-radius: 8px; padding: 8px 10px; font-size: 0.88em; color: #374151; min-height: 2.4em; }
+    .agent button { align-self: flex-start; padding: 8px 14px; font-size: 0.9em; }
+
+    .task { border-top: 1px solid #e5e7eb; padding: 16px 0; }
+    .task:first-child { border-top: none; padding-top: 0; }
+    .task-q { font-weight: 700; margin-bottom: 4px; }
+    .task-meta { font-size: 0.8em; color: #888; margin-bottom: 10px; }
+    .result { border-inline-start: 4px solid #667eea; background: #f8faff; border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; }
+    .result.err { border-color: #ef4444; background: #fef2f2; }
+    .result-head { font-weight: 700; margin-bottom: 4px; }
+    .result-why { font-weight: 400; font-size: 0.8em; color: #888; }
+    .result ul { margin: 8px 20px 0 0; font-size: 0.9em; }
+    .result li { margin-bottom: 6px; }
+    .result li small { display: block; color: #666; }
+    .result a { color: #4338ca; }
+    .unrouted { background: #fffbeb; border-radius: 8px; padding: 10px 14px; color: #92400e; }
+    .empty { color: #888; text-align: center; padding: 20px; }
+
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      .ask { flex-direction: column; }
+      .agents { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="panel">
+      <div>
+        <h1>🧑‍🤝‍🧑 צוות הסוכנים</h1>
+        <p class="sub">לכל סוכן תפקיד ותחום. כל בקשה מנותבת לסוכנים שהיא נוגעת בתחומם, וכל סוכן עונה על החלק שלו.</p>
+      </div>
+      <div>
+        <span id="conn" class="pill off">מתחבר…</span>
+        <nav style="display:inline">
+          <a href="ai-dashboard.html">📊 דשבורד AI</a>
+          <a href="export.html">📁 ייצוא</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2>בקשה לצוות</h2>
+      <form class="ask" id="askForm">
+        <input id="askInput" maxlength="500" autocomplete="off"
+               placeholder="למשל: מכרזי סייבר שנסגרים השבוע, או: כמה זה 2,500 דולר בשקלים?">
+        <button id="askBtn" type="submit">שליחה</button>
+      </form>
+      <div class="examples" id="examples"></div>
+    </section>
+
+    <section class="panel">
+      <h2>הסוכנים</h2>
+      <div class="agents" id="agents"><div class="empty">טוען סוכנים…</div></div>
+    </section>
+
+    <section class="panel">
+      <h2>משימות אחרונות</h2>
+      <div id="tasks"><div class="empty">עדיין אין משימות. שלחו בקשה למעלה.</div></div>
+    </section>
+  </div>
+
+  <script>
+    // מאותו שרת כשהדף מוגש ממנו (כל פורט); מאתר ה-Pages — לשרת המקומי
+    const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '' : 'http://localhost:3000';
+    let agents = [];
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    // רק קישורי http(s) או הורדות מה-API של השרת — לא javascript: ודומיו
+    const safeUrl = (u) => (/^https?:\/\//i.test(u) ? u : /^\/api\/export\//.test(u) ? API + u : null);
+
+    function setConn(ok) {
+      const el = document.getElementById('conn');
+      el.className = 'pill ' + (ok ? 'on' : 'off');
+      el.textContent = ok ? '🟢 שרת מחובר' : '🔴 השרת לא זמין — הריצו npm run dashboard';
+    }
+
+    function renderAgents(busyIds = [], doneIds = []) {
+      const box = document.getElementById('agents');
+      if (!agents.length) { box.innerHTML = '<div class="empty">אין סוכנים זמינים.</div>'; return; }
+      box.innerHTML = agents.map((a) => {
+        const cls = busyIds.includes(a.id) ? 'busy' : doneIds.includes(a.id) ? 'done' : '';
+        const state = busyIds.includes(a.id) ? '⏳ עובד על בקשה' : a.lastAt ? `פעילות אחרונה ${new Date(a.lastAt).toLocaleTimeString('he-IL')}` : 'ממתין לבקשה';
+        return `<div class="agent ${cls}" data-id="${esc(a.id)}">
+          <div class="agent-head"><span class="agent-icon">${esc(a.icon)}</span>
+            <div><div class="agent-name">${esc(a.name)}</div><div class="agent-state">${esc(state)}</div></div></div>
+          <div class="role">${esc(a.role)}</div>
+          <div class="examples">${a.domain.map((d) => `<span class="chip static">${esc(d)}</span>`).join('')}</div>
+          <div class="stats"><span>משימות: <b>${a.handled}</b></span><span>שגיאות: <b>${a.failed}</b></span></div>
+          <div class="last">${esc(a.lastSummary || 'עדיין לא טיפל בבקשות.')}</div>
+          <button type="button" data-ask="${esc(a.id)}">שלח לסוכן הזה</button>
+        </div>`;
+      }).join('');
+    }
+
+    function renderExamples() {
+      const all = agents.flatMap((a) => a.examples.map((e) => ({ e, icon: a.icon })));
+      document.getElementById('examples').innerHTML = all
+        .map(({ e, icon }) => `<span class="chip" data-example="${esc(e)}">${esc(icon)} ${esc(e)}</span>`).join('');
+    }
+
+    function renderTask(t) {
+      const results = t.results.map((r) => {
+        const why = r.matched && r.matched.length ? `נותב לפי: ${r.matched.join(', ')}` : 'נבחר ידנית';
+        const items = (r.items || []).map((it) => {
+          const url = it.url && safeUrl(it.url);
+          const title = url ? `<a href="${esc(url)}" target="_blank" rel="noopener"${it.download ? ' download' : ''}>${esc(it.title)}</a>` : esc(it.title);
+          return `<li>${title}${it.detail && !it.download ? `<small>${esc(it.detail)}</small>` : ''}</li>`;
+        }).join('');
+        return `<div class="result ${r.ok ? '' : 'err'}">
+          <div class="result-head">${esc(r.icon)} ${esc(r.name)} <span class="result-why">· ${esc(why)} · ${r.ms}ms</span></div>
+          <div>${esc(r.summary)}</div>${items ? `<ul>${items}</ul>` : ''}</div>`;
+      }).join('');
+      return `<div class="task">
+        <div class="task-q">“${esc(t.request)}”</div>
+        <div class="task-meta">${new Date(t.at).toLocaleString('he-IL')} · ${t.results.length} סוכנים</div>
+        ${t.unrouted ? `<div class="unrouted">${esc(t.message)}</div>` : results}
+      </div>`;
+    }
+
+    function renderTasks(list) {
+      const box = document.getElementById('tasks');
+      box.innerHTML = list.length ? list.map(renderTask).join('') : '<div class="empty">עדיין אין משימות. שלחו בקשה למעלה.</div>';
+    }
+
+    async function loadAgents() {
+      const r = await fetch(`${API}/api/agents`);
+      if (!r.ok) throw new Error(r.status);
+      agents = await r.json();
+    }
+
+    async function refresh() {
+      try {
+        await loadAgents();
+        const h = await fetch(`${API}/api/agents/history?limit=20`).then((r) => r.json());
+        setConn(true);
+        renderAgents();
+        renderExamples();
+        renderTasks(h);
+      } catch (e) {
+        setConn(false);
+      }
+    }
+
+    async function ask(request, agentId) {
+      request = request.trim();
+      if (!request) return;
+      const btn = document.getElementById('askBtn');
+      btn.disabled = true;
+      // מסמנים מראש את הסוכנים שיקבלו את הבקשה הכפויה; בניתוב אוטומטי — אחרי התשובה
+      renderAgents(agentId ? [agentId] : agents.map((a) => a.id));
+      try {
+        const r = await fetch(`${API}/api/agents/ask`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ request, agent: agentId }),
+        });
+        const task = await r.json();
+        if (!r.ok) throw new Error(task.error || r.status);
+        await loadAgents();
+        renderAgents([], task.results.map((x) => x.agent));
+        const h = await fetch(`${API}/api/agents/history?limit=20`).then((x) => x.json());
+        renderTasks(h);
+        setConn(true);
+      } catch (e) {
+        renderAgents();
+        alert('הבקשה נכשלה: ' + e.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById('askForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      ask(document.getElementById('askInput').value);
+    });
+    document.addEventListener('click', (e) => {
+      const ex = e.target.closest('[data-example]');
+      if (ex) {
+        document.getElementById('askInput').value = ex.dataset.example;
+        ask(ex.dataset.example);
+        return;
+      }
+      const btn = e.target.closest('[data-ask]');
+      if (btn) {
+        const a = agents.find((x) => x.id === btn.dataset.ask);
+        const input = document.getElementById('askInput');
+        const text = input.value.trim() || a.examples[0];
+        input.value = text;
+        ask(text, a.id);
+      }
+    });
+
+    refresh();
+    setInterval(refresh, 15000);
+  </script>
+</body>
+</html>

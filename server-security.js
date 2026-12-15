@@ -14,7 +14,7 @@ const PAGES_ORIGIN = 'https://itamaraaf-glitch.github.io';
 // קבצים שאסור להגיש גם אם הם יושבים בתיקייה: נתונים, יומנים, קוד צד-שרת וסודות
 const BLOCKED = /\.(db|sqlite3?|db-journal|db-wal|db-shm|log|py|pyc|sh|env|pem|key|crt)$|(^|\/)(node_modules|__pycache__|test|tenders\/test|agent\/test)(\/|$)|(^|\/)\./i;
 // קבצי שרת/הגדרות בשורש — קוד שאין לדפדפן סיבה לקבל
-const SERVER_FILES = /^\/(server-security|export-server|start-dashboard|firebase-sync|excel-export-service|db-schema|ai-agent|ai-agent-daemon|ai-proactive-agent|ai-config|ai_advanced_analyzer_wrapper|test-data-generator)\.js$|^\/(package(-lock)?\.json|requirements\.txt)$/i;
+const SERVER_FILES = /^\/(server-security|export-server|start-dashboard|firebase-sync|excel-export-service|db-schema|ai-agent|ai-agent-daemon|ai-proactive-agent|ai-config|ai_advanced_analyzer_wrapper|test-data-generator|agents-team)\.js$|^\/(package(-lock)?\.json|requirements\.txt)$/i;
 
 function allowedOrigins(port) {
   return new Set([`http://localhost:${port}`, `http://127.0.0.1:${port}`, PAGES_ORIGIN]);
