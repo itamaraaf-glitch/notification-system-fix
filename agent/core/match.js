@@ -105,4 +105,6 @@ function topicBrief(kw) {
     .join('\n');
 }
 
-module.exports = { classify, termRegex, acronymRegex, topicBrief };
+// גם בדפדפן: דשבורד הסוכנים מנתב בקשות באותה התאמה כשהוא רץ מאתר ה-Pages בלי שרת
+if (typeof module !== 'undefined' && module.exports) module.exports = { classify, termRegex, acronymRegex, topicBrief };
+else globalThis.AgentMatch = { classify, termRegex, acronymRegex, topicBrief };
