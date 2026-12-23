@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-22T21:16:43.462Z",
-  "generatedDate": "2026-12-22",
+  "generatedAt": "2026-12-23T21:05:41.219Z",
+  "generatedDate": "2026-12-23",
   "topics": {
     "telecom": {
       "label": "תקשורת",
@@ -924,7 +924,7 @@
   ],
   "counts": {
     "total": 7,
-    "new": 2,
+    "new": 1,
     "open": 1,
     "closingSoon": 1,
     "byTopic": {
@@ -964,8 +964,8 @@
       "topics": [],
       "score": 0,
       "matched": [],
-      "firstSeen": "2026-12-22",
-      "lastSeen": "2026-12-22"
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "a10a0eaeddc97b18",
@@ -986,8 +986,8 @@
       "topics": [],
       "score": 0,
       "matched": [],
-      "firstSeen": "2026-12-22",
-      "lastSeen": "2026-12-22"
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "fd84e87898556a2b",
@@ -1008,8 +1008,8 @@
       "topics": [],
       "score": 0,
       "matched": [],
-      "firstSeen": "2026-12-22",
-      "lastSeen": "2026-12-22"
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "1ae21a8284fe2097",
@@ -1029,8 +1029,8 @@
       "topics": [],
       "score": 0,
       "matched": [],
-      "firstSeen": "2026-12-22",
-      "lastSeen": "2026-12-22"
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "cdd5cbaf7ef7b176",
@@ -1051,8 +1051,8 @@
       "topics": [],
       "score": 0,
       "matched": [],
-      "firstSeen": "2026-12-22",
-      "lastSeen": "2026-12-22"
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "a8a09a651cd9e3a1",
@@ -1073,8 +1073,8 @@
       "topics": [],
       "score": 0,
       "matched": [],
-      "firstSeen": "2026-12-22",
-      "lastSeen": "2026-12-22"
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "6552b402898c5b15",
@@ -1095,8 +1095,8 @@
       "topics": [],
       "score": 0,
       "matched": [],
-      "firstSeen": "2026-12-22",
-      "lastSeen": "2026-12-22"
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "c3a4f0a40db3d7b7",
@@ -1117,24 +1117,11 @@
       "topics": [],
       "score": 0,
       "matched": [],
-      "firstSeen": "2026-12-22",
-      "lastSeen": "2026-12-22"
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23"
     }
   ],
   "sources": [
-    {
-      "id": "nta",
-      "name": "נת\"ע – נתיבי תחבורה עירוניים",
-      "category": "תשתיות",
-      "ok": false,
-      "scanned": 0,
-      "count": 0,
-      "error": "www.nta.co.il/tenders/ — HTTP 403",
-      "ms": 1291,
-      "searchUrl": "https://www.nta.co.il/tenders/",
-      "lastOkAt": "",
-      "failingSince": "2026-08-25"
-    },
     {
       "id": "iroads",
       "name": "נתיבי ישראל",
@@ -1143,8 +1130,21 @@
       "scanned": 0,
       "count": 0,
       "error": "www.iroads.co.il/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D/%D — HTTP 403",
-      "ms": 1310,
+      "ms": 1425,
       "searchUrl": "https://www.iroads.co.il/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D/",
+      "lastOkAt": "",
+      "failingSince": "2026-08-25"
+    },
+    {
+      "id": "nta",
+      "name": "נת\"ע – נתיבי תחבורה עירוניים",
+      "category": "תשתיות",
+      "ok": false,
+      "scanned": 0,
+      "count": 0,
+      "error": "www.nta.co.il/tenders/ — HTTP 403",
+      "ms": 1429,
+      "searchUrl": "https://www.nta.co.il/tenders/",
       "lastOkAt": "",
       "failingSince": "2026-08-25"
     },
@@ -1155,10 +1155,10 @@
       "ok": true,
       "scanned": 0,
       "count": 0,
-      "ms": 1908,
+      "ms": 2051,
       "warn": "",
       "searchUrl": "https://www.iec.co.il/content/suppliers/tenders-and-decisions/tenders/active-tenders",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "transisrael",
@@ -1168,7 +1168,7 @@
       "scanned": 0,
       "count": 0,
       "error": "www.transisrael.co.il/Tenders — HTTP 403",
-      "ms": 1002,
+      "ms": 1070,
       "searchUrl": "https://www.transisrael.co.il/Tenders?currentView=1",
       "lastOkAt": "",
       "failingSince": "2026-08-25"
@@ -1180,10 +1180,10 @@
       "ok": true,
       "scanned": 632,
       "count": 0,
-      "ms": 2572,
+      "ms": 2570,
       "warn": "",
       "searchUrl": "https://www.tel-aviv.gov.il/AuctionAndCareers/Pages/AuctionAndCareers.aspx",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "muni-nes-ziona",
@@ -1192,13 +1192,13 @@
       "ok": true,
       "scanned": 853,
       "count": 0,
-      "ms": 2319,
+      "ms": 2504,
       "warn": "",
       "discovered": [
         "https://www.nzc.org.il/bids/"
       ],
       "searchUrl": "https://www.nzc.org.il/",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "muni-drom-hasharon",
@@ -1207,13 +1207,13 @@
       "ok": true,
       "scanned": 636,
       "count": 2,
-      "ms": 1059,
+      "ms": 995,
       "warn": "",
       "discovered": [
         "https://www.dsharon.org.il/bids/#bids_3"
       ],
       "searchUrl": "https://www.dsharon.org.il/",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "muni-emek-yizrael",
@@ -1222,13 +1222,13 @@
       "ok": true,
       "scanned": 202,
       "count": 0,
-      "ms": 1034,
+      "ms": 979,
       "warn": "",
       "discovered": [
         "https://www.eyz.org.il/bids/"
       ],
       "searchUrl": "https://www.eyz.org.il/",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "rail",
@@ -1238,7 +1238,7 @@
       "scanned": 0,
       "count": 0,
       "error": "HTTP 403",
-      "ms": 138,
+      "ms": 91,
       "searchUrl": "https://www.rail.co.il/",
       "lastOkAt": "",
       "failingSince": "2026-08-25"
@@ -1250,14 +1250,14 @@
       "ok": true,
       "scanned": 424,
       "count": 0,
-      "ms": 7276,
+      "ms": 6212,
       "warn": "",
       "discovered": [
         "https://www.haifa.muni.il/city-and-muni/legaladvice/contracts-and-tenders/",
         "https://www.haifa.muni.il/resident-service/jobs/supplier-auctions/"
       ],
       "searchUrl": "https://www.haifa.muni.il/",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "mekorot",
@@ -1267,7 +1267,7 @@
       "scanned": 0,
       "count": 0,
       "error": "HTTP 403",
-      "ms": 887,
+      "ms": 1053,
       "searchUrl": "https://www.mekorot.co.il/",
       "lastOkAt": "",
       "failingSince": "2026-08-25"
@@ -1280,8 +1280,21 @@
       "scanned": 0,
       "count": 0,
       "error": "HTTP 403",
-      "ms": 702,
+      "ms": 695,
       "searchUrl": "https://www.haifaport.co.il/",
+      "lastOkAt": "",
+      "failingSince": "2026-08-25"
+    },
+    {
+      "id": "ashdod-port",
+      "name": "נמל אשדוד",
+      "category": "חברות ממשלתיות וגופים גדולים",
+      "ok": false,
+      "scanned": 0,
+      "count": 0,
+      "error": "fetch failed (ECONNRESET)",
+      "ms": 3167,
+      "searchUrl": "https://www.ashdodport.co.il/",
       "lastOkAt": "",
       "failingSince": "2026-08-25"
     },
@@ -1293,21 +1306,21 @@
       "scanned": 0,
       "count": 0,
       "error": "HTTP 403",
-      "ms": 118,
+      "ms": 177,
       "searchUrl": "https://www.israelpost.co.il/",
       "lastOkAt": "2026-10-25",
       "failingSince": "2026-10-26"
     },
     {
-      "id": "ashdod-port",
-      "name": "נמל אשדוד",
+      "id": "clalit",
+      "name": "שירותי בריאות כללית",
       "category": "חברות ממשלתיות וגופים גדולים",
       "ok": false,
       "scanned": 0,
       "count": 0,
-      "error": "fetch failed (ECONNRESET)",
-      "ms": 2933,
-      "searchUrl": "https://www.ashdodport.co.il/",
+      "error": "HTTP 403",
+      "ms": 257,
+      "searchUrl": "https://www.clalit.co.il/",
       "lastOkAt": "",
       "failingSince": "2026-08-25"
     },
@@ -1318,26 +1331,13 @@
       "ok": true,
       "scanned": 193,
       "count": 0,
-      "ms": 1365,
+      "ms": 3033,
       "warn": "",
       "discovered": [
         "https://www.btl.gov.il/About/tenders/Pages/default.aspx"
       ],
       "searchUrl": "https://www.btl.gov.il/",
-      "lastOkAt": "2026-12-22"
-    },
-    {
-      "id": "clalit",
-      "name": "שירותי בריאות כללית",
-      "category": "חברות ממשלתיות וגופים גדולים",
-      "ok": false,
-      "scanned": 0,
-      "count": 0,
-      "error": "HTTP 403",
-      "ms": 830,
-      "searchUrl": "https://www.clalit.co.il/",
-      "lastOkAt": "",
-      "failingSince": "2026-08-25"
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "tau",
@@ -1346,13 +1346,13 @@
       "ok": true,
       "scanned": 121,
       "count": 0,
-      "ms": 864,
+      "ms": 2561,
       "warn": "",
       "discovered": [
         "https://www.tau.ac.il/bidding"
       ],
       "searchUrl": "https://www.tau.ac.il/",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "huji",
@@ -1361,13 +1361,13 @@
       "ok": true,
       "scanned": 2,
       "count": 0,
-      "ms": 1996,
+      "ms": 2228,
       "warn": "",
       "discovered": [
         "https://tenders.huji.ac.il/"
       ],
       "searchUrl": "https://www.huji.ac.il/",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "weizmann",
@@ -1377,11 +1377,10 @@
       "scanned": 0,
       "count": 0,
       "error": "לא נמצא קישור לעמוד מכרזים בדף הבית",
-      "ms": 3125,
+      "ms": 3525,
       "searchUrl": "https://www.weizmann.ac.il/",
       "lastOkAt": "2026-12-19",
-      "failingSince": "2026-12-20",
-      "likelyTransient": true
+      "failingSince": "2026-12-20"
     },
     {
       "id": "openu",
@@ -1390,13 +1389,13 @@
       "ok": true,
       "scanned": 8,
       "count": 0,
-      "ms": 2964,
+      "ms": 1229,
       "warn": "",
       "discovered": [
         "https://www.openu.ac.il/bid/"
       ],
       "searchUrl": "https://www.openu.ac.il/",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "sapir",
@@ -1405,28 +1404,13 @@
       "ok": true,
       "scanned": 110,
       "count": 0,
-      "ms": 2651,
+      "ms": 1135,
       "warn": "",
       "discovered": [
         "https://www.sapir.ac.il/tenders"
       ],
       "searchUrl": "https://www.sapir.ac.il/",
-      "lastOkAt": "2026-12-22"
-    },
-    {
-      "id": "afeka",
-      "name": "מכללת אפקה להנדסה",
-      "category": "מוסדות אקדמיים",
-      "ok": true,
-      "scanned": 137,
-      "count": 0,
-      "ms": 1870,
-      "warn": "",
-      "discovered": [
-        "https://www.afeka.ac.il/about-afeka/general-information/tenders/"
-      ],
-      "searchUrl": "https://www.afeka.ac.il/",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "hit",
@@ -1435,13 +1419,28 @@
       "ok": true,
       "scanned": 94,
       "count": 0,
-      "ms": 1187,
+      "ms": 1181,
       "warn": "",
       "discovered": [
         "https://www.hit.ac.il/tenders/"
       ],
       "searchUrl": "https://www.hit.ac.il/",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
+    },
+    {
+      "id": "afeka",
+      "name": "מכללת אפקה להנדסה",
+      "category": "מוסדות אקדמיים",
+      "ok": true,
+      "scanned": 137,
+      "count": 0,
+      "ms": 3429,
+      "warn": "",
+      "discovered": [
+        "https://www.afeka.ac.il/about-afeka/general-information/tenders/"
+      ],
+      "searchUrl": "https://www.afeka.ac.il/",
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "shenkar",
@@ -1451,7 +1450,7 @@
       "scanned": 0,
       "count": 0,
       "error": "לא נמצא קישור לעמוד מכרזים בדף הבית",
-      "ms": 639,
+      "ms": 626,
       "searchUrl": "https://www.shenkar.ac.il/",
       "lastOkAt": "2026-11-02",
       "failingSince": "2026-11-03"
@@ -1463,41 +1462,28 @@
       "ok": true,
       "scanned": 107,
       "count": 1,
-      "ms": 749,
+      "ms": 2339,
       "warn": "",
       "discovered": [
         "https://www.jce.ac.il/tenders"
       ],
       "searchUrl": "https://www.jce.ac.il/",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "braude",
       "name": "מכללת בראודה",
       "category": "מוסדות אקדמיים",
       "ok": true,
-      "scanned": 220,
+      "scanned": 222,
       "count": 0,
-      "ms": 1375,
+      "ms": 3862,
       "warn": "",
       "discovered": [
         "https://w3.braude.ac.il/about/tenders/"
       ],
       "searchUrl": "https://www.braude.ac.il/",
-      "lastOkAt": "2026-12-22"
-    },
-    {
-      "id": "telhai",
-      "name": "המכללה האקדמית תל חי",
-      "category": "מוסדות אקדמיים",
-      "ok": false,
-      "scanned": 0,
-      "count": 0,
-      "error": "HTTP 403",
-      "ms": 1290,
-      "searchUrl": "https://www.telhai.ac.il/",
-      "lastOkAt": "2026-10-19",
-      "failingSince": "2026-10-20"
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "ports",
@@ -1507,10 +1493,38 @@
       "scanned": 0,
       "count": 0,
       "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "ms": 22186,
+      "ms": 21995,
       "searchUrl": "https://www.israports.co.il/",
       "lastOkAt": "",
       "failingSince": "2026-08-25"
+    },
+    {
+      "id": "telhai",
+      "name": "המכללה האקדמית תל חי",
+      "category": "מוסדות אקדמיים",
+      "ok": false,
+      "scanned": 0,
+      "count": 0,
+      "error": "HTTP 403",
+      "ms": 1049,
+      "searchUrl": "https://www.telhai.ac.il/",
+      "lastOkAt": "2026-10-19",
+      "failingSince": "2026-10-20"
+    },
+    {
+      "id": "yvc",
+      "name": "המכללה האקדמית עמק יזרעאל",
+      "category": "מוסדות אקדמיים",
+      "ok": true,
+      "scanned": 163,
+      "count": 0,
+      "ms": 1457,
+      "warn": "",
+      "discovered": [
+        "https://www.yvc.ac.il/tender/"
+      ],
+      "searchUrl": "https://www.yvc.ac.il/",
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "levinsky",
@@ -1520,25 +1534,25 @@
       "scanned": 0,
       "count": 0,
       "error": "לא נמצא קישור לעמוד מכרזים בדף הבית",
-      "ms": 470,
+      "ms": 427,
       "searchUrl": "https://www.smkb.ac.il/",
       "lastOkAt": "2026-11-02",
       "failingSince": "2026-11-03"
     },
     {
-      "id": "yvc",
-      "name": "המכללה האקדמית עמק יזרעאל",
+      "id": "hac",
+      "name": "הדסה האקדמית ירושלים",
       "category": "מוסדות אקדמיים",
       "ok": true,
-      "scanned": 163,
+      "scanned": 128,
       "count": 0,
-      "ms": 3406,
+      "ms": 1557,
       "warn": "",
       "discovered": [
-        "https://www.yvc.ac.il/tender/"
+        "https://www.jmc.ac.il/%D7%A2%D7%9C-%D7%94%D7%9E%D7%A8%D7%9B%D7%96/%D7%93%D7%A8%D7%95%D7%A9%D7%99%D7%9D-%D7%95%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D/%D7%A7%D7%95%D7%9C-%D7%A7%D7%95%D7%A8%D7%90-%D7%9C%D7%9E%D7%99%D7%A0%D7%95%D7%99-%D7%9E%D7%A9%D7%A0%D7%94-%D7%9C%D7%A0%D7%A9%D7%99%D7%90%D7%94-%D7%9C%D7%A2%D7%A0%D7%99%D7%99%D7%A0%D7%99%D7%9D-%D7%90%D7%A7%D7%93%D7%9E%D7%99%D7%99%D7%9D/"
       ],
-      "searchUrl": "https://www.yvc.ac.il/",
-      "lastOkAt": "2026-12-22"
+      "searchUrl": "https://www.hac.ac.il/",
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "muni-yehud-monosson",
@@ -1547,29 +1561,13 @@
       "ok": true,
       "scanned": 31,
       "count": 0,
-      "ms": 5468,
+      "ms": 1436,
       "warn": "",
       "discovered": [
         "https://yehud-monosson.muni.il/%d7%9e%d7%9b%d7%a8%d7%96%d7%99%d7%9d-%d7%95%d7%93%d7%a8%d7%95%d7%a9%d7%99%d7%9d/"
       ],
       "searchUrl": "https://www.yehud-monosson.muni.il/",
-      "lastOkAt": "2026-12-22"
-    },
-    {
-      "id": "hac",
-      "name": "הדסה האקדמית ירושלים",
-      "category": "מוסדות אקדמיים",
-      "ok": true,
-      "scanned": 255,
-      "count": 0,
-      "ms": 7451,
-      "warn": "www.jmc.ac.il/%D7%A2%D7%9C-%D7%94%D7%9E%D7%A8%D7%9B%D — HTTP 404",
-      "discovered": [
-        "https://www.jmc.ac.il/%D7%A2%D7%9C-%D7%94%D7%9E%D7%A8%D7%9B%D7%96/%D7%93%D7%A8%D7%95%D7%A9%D7%99%D7%9D-%D7%95%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D/%D7%A7%D7%95%D7%9C-%D7%A7%D7%95%D7%A8%D7%90-%D7%9C%D7%9E%D7%99%D7%A0%D7%95%D7%99-%D7%9E%D7%A9%D7%A0%D7%94-%D7%9C%D7%A0%D7%A9%D7%99%D7%90%D7%94-%D7%9C%D7%A2%D7%A0%D7%99%D7%99%D7%A0%D7%99%D7%9D-%D7%90%D7%A7%D7%93%D7%9E%D7%99%D7%99%D7%9D/",
-        "https://www.jmc.ac.il/%D7%A2%D7%9C-%D7%94%D7%9E%D7%A8%D7%9B%D7%96/%D7%93%D7%A8%D7%95%D7%A9%D7%99%D7%9D-%D7%95%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D/%D7%93%D7%A8%D7%95%D7%A9%D7%99%D7%9D-%D7%91%D7%9E%D7%9B%D7%9C%D7%9C%D7%94/"
-      ],
-      "searchUrl": "https://www.hac.ac.il/",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "muni-modiin",
@@ -1578,13 +1576,13 @@
       "ok": true,
       "scanned": 1,
       "count": 0,
-      "ms": 1874,
+      "ms": 2038,
       "warn": "",
       "discovered": [
         "https://www.modiin.muni.il/bids"
       ],
       "searchUrl": "https://www.modiin.muni.il/",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "muni-brener",
@@ -1594,25 +1592,10 @@
       "scanned": 0,
       "count": 0,
       "error": "HTTP 403",
-      "ms": 104,
+      "ms": 127,
       "searchUrl": "https://www.brener.org.il/",
       "lastOkAt": "2026-09-21",
       "failingSince": "2026-09-22"
-    },
-    {
-      "id": "muni-golan",
-      "name": "מועצה אזורית גולן",
-      "category": "רשויות מקומיות",
-      "ok": true,
-      "scanned": 138,
-      "count": 0,
-      "ms": 870,
-      "warn": "",
-      "discovered": [
-        "https://www.golan.org.il/he/bids/"
-      ],
-      "searchUrl": "https://www.golan.org.il/",
-      "lastOkAt": "2026-12-22"
     },
     {
       "id": "muni-ramat-hasharon",
@@ -1621,13 +1604,28 @@
       "ok": true,
       "scanned": 140,
       "count": 0,
-      "ms": 2772,
+      "ms": 2716,
       "warn": "",
       "discovered": [
         "https://ramat-hasharon.muni.il/all-tenders/#tab_2"
       ],
       "searchUrl": "https://www.ramat-hasharon.muni.il/",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
+    },
+    {
+      "id": "muni-galil-elion",
+      "name": "מועצה אזורית גליל עליון",
+      "category": "רשויות מקומיות",
+      "ok": true,
+      "scanned": 359,
+      "count": 0,
+      "ms": 1069,
+      "warn": "",
+      "discovered": [
+        "https://www.galil-elion.org.il/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D-2021"
+      ],
+      "searchUrl": "https://www.galil-elion.org.il/",
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "muni-lachish",
@@ -1637,7 +1635,7 @@
       "scanned": 0,
       "count": 0,
       "error": "HTTP 403",
-      "ms": 200,
+      "ms": 113,
       "searchUrl": "https://www.lachish.org.il/",
       "lastOkAt": "2026-11-14",
       "failingSince": "2026-11-15"
@@ -1649,43 +1647,28 @@
       "ok": true,
       "scanned": 97,
       "count": 0,
-      "ms": 802,
+      "ms": 786,
       "warn": "",
       "discovered": [
         "https://www.sng.org.il/bids/"
       ],
       "searchUrl": "https://www.sng.org.il/",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
     },
     {
-      "id": "muni-galil-elion",
-      "name": "מועצה אזורית גליל עליון",
+      "id": "muni-golan",
+      "name": "מועצה אזורית גולן",
       "category": "רשויות מקומיות",
       "ok": true,
-      "scanned": 359,
+      "scanned": 138,
       "count": 0,
-      "ms": 3722,
-      "warn": "taasuka.galil-elion.org.il/he/jobs — HTTP 403",
+      "ms": 4250,
+      "warn": "www.golan.org.il/he/he/bids/ — HTTP 404",
       "discovered": [
-        "https://www.galil-elion.org.il/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D-2021"
+        "https://www.golan.org.il/he/bids/"
       ],
-      "searchUrl": "https://www.galil-elion.org.il/",
-      "lastOkAt": "2026-12-22"
-    },
-    {
-      "id": "muni-azor",
-      "name": "מועצת אזור",
-      "category": "רשויות מקומיות",
-      "ok": true,
-      "scanned": 179,
-      "count": 0,
-      "ms": 941,
-      "warn": "",
-      "discovered": [
-        "https://www.azor.muni.il/bids/"
-      ],
-      "searchUrl": "https://www.azor.muni.il/",
-      "lastOkAt": "2026-12-22"
+      "searchUrl": "https://www.golan.org.il/",
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "muni-zy1882",
@@ -1695,10 +1678,25 @@
       "scanned": 0,
       "count": 0,
       "error": "HTTP 403",
-      "ms": 144,
+      "ms": 106,
       "searchUrl": "https://www.zy1882.co.il/",
       "lastOkAt": "2026-12-08",
       "failingSince": "2026-12-09"
+    },
+    {
+      "id": "muni-azor",
+      "name": "מועצת אזור",
+      "category": "רשויות מקומיות",
+      "ok": true,
+      "scanned": 179,
+      "count": 0,
+      "ms": 890,
+      "warn": "",
+      "discovered": [
+        "https://www.azor.muni.il/bids/"
+      ],
+      "searchUrl": "https://www.azor.muni.il/",
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "muni-abugosh",
@@ -1707,13 +1705,13 @@
       "ok": true,
       "scanned": 49,
       "count": 1,
-      "ms": 1042,
+      "ms": 1023,
       "warn": "",
       "discovered": [
         "https://abugosh.muni.il/he/category/%D7%9E%D7%9B%D7%A8%D7%96/"
       ],
       "searchUrl": "https://www.abugosh.muni.il/",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "muni-kadima-zoran",
@@ -1722,13 +1720,73 @@
       "ok": true,
       "scanned": 299,
       "count": 0,
-      "ms": 2232,
+      "ms": 2282,
       "warn": "",
       "discovered": [
         "https://www.kadima-zoran.muni.il/tender/"
       ],
       "searchUrl": "https://www.kadima-zoran.muni.il/",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
+    },
+    {
+      "id": "muni-hevel-yavne",
+      "name": "מועצה אזורית חבל יבנה",
+      "category": "רשויות מקומיות",
+      "ok": true,
+      "scanned": 297,
+      "count": 0,
+      "ms": 752,
+      "warn": "",
+      "discovered": [
+        "https://www.hevel-yavne.org.il/bids/"
+      ],
+      "searchUrl": "https://www.hevel-yavne.org.il/",
+      "lastOkAt": "2026-12-23"
+    },
+    {
+      "id": "muni-beit-dagan",
+      "name": "מועצת בית דגן",
+      "category": "רשויות מקומיות",
+      "ok": true,
+      "scanned": 46,
+      "count": 0,
+      "ms": 1647,
+      "warn": "",
+      "discovered": [
+        "https://www.beitdagan.muni.il/info/bids-jobs/contractor-centers/"
+      ],
+      "searchUrl": "https://www.beitdagan.muni.il/",
+      "lastOkAt": "2026-12-23"
+    },
+    {
+      "id": "muni-kiryat-ekron",
+      "name": "מועצת קריית עקרון",
+      "category": "רשויות מקומיות",
+      "ok": true,
+      "scanned": 42,
+      "count": 0,
+      "ms": 915,
+      "warn": "",
+      "discovered": [
+        "https://kiryat-ekron.muni.il/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D-%D7%95%D7%93%D7%A8%D7%95%D7%A9%D7%99%D7%9D/"
+      ],
+      "searchUrl": "https://www.kiryat-ekron.muni.il/",
+      "lastOkAt": "2026-12-23"
+    },
+    {
+      "id": "muni-hof-ashkelon",
+      "name": "מועצה אזורית חוף אשקלון",
+      "category": "רשויות מקומיות",
+      "ok": true,
+      "scanned": 138,
+      "count": 0,
+      "ms": 1114,
+      "warn": "",
+      "discovered": [
+        "https://www.hofashkelon.org.il/tenders"
+      ],
+      "searchUrl": "https://www.hofashkelon.org.il/",
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "beitberl",
@@ -1738,55 +1796,10 @@
       "scanned": 0,
       "count": 0,
       "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "ms": 22123,
+      "ms": 22255,
       "searchUrl": "https://www.beitberl.ac.il/",
       "lastOkAt": "2026-11-04",
       "failingSince": "2026-11-05"
-    },
-    {
-      "id": "muni-hevel-yavne",
-      "name": "מועצה אזורית חבל יבנה",
-      "category": "רשויות מקומיות",
-      "ok": true,
-      "scanned": 297,
-      "count": 0,
-      "ms": 748,
-      "warn": "",
-      "discovered": [
-        "https://www.hevel-yavne.org.il/bids/"
-      ],
-      "searchUrl": "https://www.hevel-yavne.org.il/",
-      "lastOkAt": "2026-12-22"
-    },
-    {
-      "id": "muni-beit-dagan",
-      "name": "מועצת בית דגן",
-      "category": "רשויות מקומיות",
-      "ok": true,
-      "scanned": 46,
-      "count": 0,
-      "ms": 1622,
-      "warn": "",
-      "discovered": [
-        "https://www.beitdagan.muni.il/info/bids-jobs/contractor-centers/"
-      ],
-      "searchUrl": "https://www.beitdagan.muni.il/",
-      "lastOkAt": "2026-12-22"
-    },
-    {
-      "id": "muni-kiryat-ekron",
-      "name": "מועצת קריית עקרון",
-      "category": "רשויות מקומיות",
-      "ok": true,
-      "scanned": 42,
-      "count": 0,
-      "ms": 863,
-      "warn": "",
-      "discovered": [
-        "https://kiryat-ekron.muni.il/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D-%D7%95%D7%93%D7%A8%D7%95%D7%A9%D7%99%D7%9D/"
-      ],
-      "searchUrl": "https://www.kiryat-ekron.muni.il/",
-      "lastOkAt": "2026-12-22"
     },
     {
       "id": "muni-or-akiva",
@@ -1795,28 +1808,13 @@
       "ok": true,
       "scanned": 71,
       "count": 0,
-      "ms": 1923,
+      "ms": 1907,
       "warn": "",
       "discovered": [
         "https://www.orakiva.muni.il/tenders/"
       ],
       "searchUrl": "https://www.orakiva.muni.il/",
-      "lastOkAt": "2026-12-22"
-    },
-    {
-      "id": "muni-hof-ashkelon",
-      "name": "מועצה אזורית חוף אשקלון",
-      "category": "רשויות מקומיות",
-      "ok": true,
-      "scanned": 138,
-      "count": 0,
-      "ms": 995,
-      "warn": "",
-      "discovered": [
-        "https://www.hofashkelon.org.il/tenders"
-      ],
-      "searchUrl": "https://www.hofashkelon.org.il/",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "cluster-west-negev",
@@ -1825,13 +1823,13 @@
       "ok": true,
       "scanned": 568,
       "count": 8,
-      "ms": 470,
+      "ms": 516,
       "warn": "",
       "discovered": [
         "https://www.westnegev.org.il/services"
       ],
       "searchUrl": "https://www.westnegev.org.il/",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "muni-sdan",
@@ -1840,13 +1838,13 @@
       "ok": true,
       "scanned": 103,
       "count": 0,
-      "ms": 938,
+      "ms": 936,
       "warn": "",
       "discovered": [
         "https://www.sdan.org.il/bids/"
       ],
       "searchUrl": "https://www.sdan.org.il/",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "muni-harish",
@@ -1855,13 +1853,13 @@
       "ok": true,
       "scanned": 89,
       "count": 1,
-      "ms": 3304,
+      "ms": 2948,
       "warn": "",
       "discovered": [
         "https://www.harish.muni.il/bids"
       ],
       "searchUrl": "https://www.harish.muni.il/",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "cluster-hamifrats",
@@ -1871,7 +1869,7 @@
       "scanned": 0,
       "count": 0,
       "error": "HTTP 403",
-      "ms": 1074,
+      "ms": 1105,
       "searchUrl": "https://www.hamifrats.org.il/",
       "lastOkAt": "2026-12-05",
       "failingSince": "2026-12-06"
@@ -1883,13 +1881,13 @@
       "ok": true,
       "scanned": 23,
       "count": 0,
-      "ms": 2286,
+      "ms": 1949,
       "warn": "",
       "discovered": [
         "https://esharon.co.il/%d7%9e%d7%9b%d7%a8%d7%96%d7%99%d7%9d-%d7%a4%d7%a2%d7%99%d7%9c%d7%99%d7%9d/"
       ],
       "searchUrl": "https://www.esharon.co.il/",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "cluster-east-galil",
@@ -1898,13 +1896,13 @@
       "ok": true,
       "scanned": 195,
       "count": 0,
-      "ms": 6808,
+      "ms": 6426,
       "warn": "",
       "discovered": [
         "https://www.eastgalil.org.il/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D"
       ],
       "searchUrl": "https://www.eastgalil.org.il/",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
     },
     {
       "id": "mr-gov",
@@ -1913,10 +1911,10 @@
       "ok": true,
       "scanned": 1512,
       "count": 0,
-      "ms": 132233,
+      "ms": 116522,
       "warn": "",
       "searchUrl": "https://mr.gov.il/ilgstorefront/he/search/?s=TENDER",
-      "lastOkAt": "2026-12-22"
+      "lastOkAt": "2026-12-23"
     }
   ],
   "tenders": [
@@ -1943,7 +1941,7 @@
         "אינטגרציה"
       ],
       "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-22",
+      "lastSeen": "2026-12-23",
       "deadlineFrom": ""
     },
     {
@@ -1976,7 +1974,7 @@
         "תקשוב"
       ],
       "firstSeen": "2026-08-24",
-      "lastSeen": "2026-12-22",
+      "lastSeen": "2026-12-23",
       "deadlineChecked": true
     },
     {
@@ -2002,7 +2000,7 @@
         "IT"
       ],
       "firstSeen": "2026-09-16",
-      "lastSeen": "2026-12-22",
+      "lastSeen": "2026-12-23",
       "deadlineChecked": true
     },
     {
@@ -2028,7 +2026,7 @@
         "מערכות מידע"
       ],
       "firstSeen": "2026-11-05",
-      "lastSeen": "2026-12-22",
+      "lastSeen": "2026-12-23",
       "deadlineChecked": true
     },
     {
@@ -2080,7 +2078,7 @@
         "AI"
       ],
       "firstSeen": "2026-12-22",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "b308740627b79641",
@@ -2104,8 +2102,8 @@
       "matched": [
         "שליטה ובקרה"
       ],
-      "firstSeen": "2026-12-22",
-      "lastSeen": "2026-12-22",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
       "aiMatched": true,
       "aiReviewer": "external",
       "aiReason": "מערך שליטה ובקרה טכנולוגי — עיר חכמה"
