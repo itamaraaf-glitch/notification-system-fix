@@ -12,7 +12,7 @@ const {
 } = require('docx');
 
 const Q = JSON.parse(fs.readFileSync(__dirname + '/questions-merged.json', 'utf8'));
-const CONTACT = ['שם איש הקשר: ______________________', 'דואר אלקטרוני: ______________________', 'טלפון: ______________________'];
+const CONTACT = ['שם איש הקשר: Itamar Venden', 'דואר אלקטרוני: Itamar.venden@hot.net.il', 'טלפון: ______________________'];
 
 const FONT = 'Arial';
 const thin = { style: BorderStyle.SINGLE, size: 4, color: '808080' };
