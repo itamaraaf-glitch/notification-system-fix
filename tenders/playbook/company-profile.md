@@ -38,7 +38,7 @@
 | Cisco – דרגת שותף (תוכנית Cisco 360) | **לא ידוע** | – | האם יש Preferred Partner עם התמחות Networking / Security, ועל שם איזו ישות. נדרש בנתג"ז 48/2026 (תנאי סף + 10 נקודות) |
 | ניסיון Cisco Cyber Vision (OT) | **לא ידוע** | – | פרויקט של 100+ התקנים מאז 1.1.2024 – תנאי סף בנתג"ז 48/2026 |
 | עובדים עם CCNA / CCST Cybersecurity | **לא ידוע** | – | מספר, ישות מעסיקה, תוקף |
-| Microsoft Partner (CSP) – רישוי Microsoft 365 | **Partner ID 6637276 רשום על שם NIMBUS I.P. (ISRAEL) LTD – לא על ישות של HOT** (צילום Partner Center, 28.12.2026: Account settings › Identifiers › CSP, "Associated Partner ID" – Member Partner Network, קשור לספק CSP עקיף) | – | לברר: האם ל-הוט טלקום שותפות מוגבלת / הוט טלקום בע"מ יש Partner ID משלה; מה הקשר בין NIMBUS ל-HOT. **במכרז שדורש שותף Microsoft על שם המציע – ה-ID הזה לא מספיק** |
+| Microsoft Partner (CSP) – רישוי Microsoft 365 | **Partner ID 6637276 רשום על שם NIMBUS I.P. (ISRAEL) LTD** (צילום Partner Center, 28.12.2026: Associated Partner ID – Member Partner Network, CSP עקיף). **נמבוס נרכשה ע"י HOT** (לפי המשתמש, 28.12.2026) – אבל היא ישות משפטית נפרדת | – | במכרז שדורש שותף Microsoft "על שם המציע" / "ישות אחת" – ה-ID של נמבוס לא מכסה ישות של HOT. חלופות: (א) נמבוס מגישה בעצמה – כל המסמכים והניסיון על שמה; (ב) Partner ID על שם הישות של HOT. לברר: ח.פ. של נמבוס, מסמכי מס, לקוחות ציבוריים |
 | ניסיון באספקת רישיונות Microsoft + שירות Office 365 לגופים ציבוריים | **לא ידוע** | – | רשימת רשויות / תאגידים עירוניים / משרדי ממשלה, 2022–2026. דימונה 74/26: 3 לתנאי הסף + עד 5 המלצות לניקוד |
 | עובדים עם הסמכות Fortinet NSE | **קיים – NSE 1 עד 7** (לפי המשתמש, 19.11.2026) | – | שמות, ישות מעסיקה, תוקף (Fortinet: שנתיים). NSE 7 / FCSS שקול ל-CCNP – הוכח כחלופה בבאקה 30/2026 |
 
