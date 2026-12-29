@@ -72,15 +72,15 @@ put(a, 'A1', 'שנקר 02/2026 – הנחות (כחול = קלט). עלות $ �
 lab(a, 'B2', 'סוג חיוב: "שנתי" = מנוי, מחיר ליחידה לשנה; "חד-פעמי" = רישיון צמית; "הטבה" = ללא תשלום (6.4). לעדכן לפי שאלות הבהרה 2–7.')
 head(a, 4, ['#', 'פריט (נספח ג\' 2)', 'מק"ט', 'כמות', 'יחידת חיוב', 'סוג חיוב', 'עלות HOT $ ליחידה', 'הערה'])
 ITEMS = [
-    ('SQL CAL Device CAL', '359-05414', 70, 'מכשיר', 'שנתי', 'פריטים 1–8: צמית / SA / מנוי? – שאלה 4'),
-    ('Windows Server External Connector', 'R39-01107', 1, 'שרת', 'שנתי', ''),
-    ('SQL Server Standard', '228-09538', 2, 'שרת', 'שנתי', ''),
-    ('SQL Server Standard Core', '7NQ-00050', 5, 'חבילת 2 ליבות', 'שנתי', 'כמות = חבילות? – שאלה 8'),
-    ('Windows Remote Desktop Services User CAL', '?VC-01518', 70, 'משתמש', 'שנתי', 'מק"ט לא שלם בחוברת – שאלה 5'),
-    ('Windows Server Standard Core', '9EM-00294', 12, 'חבילת 2 ליבות', 'שנתי', ''),
-    ('Desktop Education', '?UJ-00011', 70, 'עובד / מכשיר?', 'שנתי', 'מק"ט ויחידה – שאלה 5; כפילות עם A3/A5?'),
-    ('Windows Server Datacenter Core', '9EA-00314', 96, 'חבילת 2 ליבות', 'שנתי', 'כמות גדולה – כנראה הפריט היקר'),
-    ('Microsoft 365 A5 for Faculty', '—', 80, 'משתמש', 'שנתי', ''),
+    ('SQL CAL Device CAL', '359-05414', 70, 'מכשיר', 'חד-פעמי', 'קטלוג: Education – חד-פעמי בלבד (שאלה 4)'),
+    ('Windows Server External Connector', 'R39-01107', 1, 'שרת', 'חד-פעמי', 'קטלוג: חד-פעמי בלבד'),
+    ('SQL Server Standard', '228-09538', 2, 'שרת', 'חד-פעמי', 'קטלוג: Education – חד-פעמי בלבד'),
+    ('SQL Server Standard Core', '7NQ-00050', 5, 'חבילת 2 ליבות', 'חד-פעמי', 'Education – חד-פעמי; 3 שנים – רק מסחרי (שאלה 4)'),
+    ('Windows Remote Desktop Services User CAL', '?VC-01518', 70, 'משתמש', 'חד-פעמי', 'Education – חד-פעמי; 3 שנים – רק מסחרי. מק"ט לא שלם – שאלה 5'),
+    ('Windows Server Standard Core', '9EM-00294', 12, 'חבילת 2 ליבות', 'חד-פעמי', 'Education – חד-פעמי; 3 שנים – רק מסחרי'),
+    ('Desktop Education', '?UJ-00011', 70, 'עובד / מכשיר?', 'שנתי', 'אין מקבילה בקטלוג – שאלה 5 (תנאי סף 3.5)'),
+    ('Windows Server Datacenter Core', '9EA-00314', 96, 'חבילת 2 ליבות', 'חד-פעמי', '96 × 2 = 192 ליבות; Education – חד-פעמי; 3 שנים – רק מסחרי. כנראה הפריט היקר'),
+    ('Microsoft 365 A5 for Faculty', '—', 80, 'משתמש', 'שנתי', 'פריטים 9–20: מנוי שנתי בלבד (שאלה 6)'),
     ('Microsoft 365 A3 for Faculty', '—', 120, 'משתמש', 'שנתי', ''),
     ('Microsoft 365 A5 Student Use Benefit', '—', 3200, 'משתמש', 'הטבה', 'פי 40 מפריט 9 – כנראה ללא עלות (שאלה 7)'),
     ('Microsoft 365 A3 Student Use Benefit', '—', 4800, 'משתמש', 'הטבה', 'פי 40 מפריט 10'),
@@ -91,7 +91,7 @@ ITEMS = [
     ('Power Automate Premium for Faculty', '—', 3, 'משתמש', 'שנתי', ''),
     ('Microsoft Entra Suite Add-on for Microsoft Entra ID P2', '—', 80, 'משתמש', 'שנתי', ''),
     ('Microsoft Entra Suite for Faculty', '—', 120, 'משתמש', 'שנתי', ''),
-    ('Microsoft Copilot for Microsoft 365 A3 and A5 for Faculty', '—', 6, 'משתמש', 'שנתי', ''),
+    ('Microsoft Copilot for Microsoft 365 A3 and A5 for Faculty', '—', 6, 'משתמש', 'שנתי', 'בקטלוג: M365 Copilot Education add-on, אין גרסת faculty'),
 ]
 N = len(ITEMS)
 R0, R1 = 5, 4 + N  # 5..24
