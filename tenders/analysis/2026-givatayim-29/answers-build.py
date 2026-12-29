@@ -203,57 +203,98 @@ ACTIONS = [
  ("משפטי / ביטוח", "דרך מחלקת המכרזים: אחריות על פי דין (כן), תקרת אחריות (לא), כוח עליון (כן), נספח ביטוח מעודכן, ח.פ העירייה 500263009.", "מחלקת המכרזים", "לפני חתימה"),
 ]
 
-def main(out):
-    wb = Workbook()
-    ws = wb.active
-    ws.title = 'שאלות ותשובות'
+# תחום לכל פריט (לפי מס' ב-QA): טכני → הנדסה / ספק / CPE / מערכות; כל השאר → מחלקת המכרזים (משפטי, ביטוח, מנהלה)
+TECH = {4, 9, 10, 11, 16, *range(18, 36), 51, 52, 53}
+TECH_NAME, REST_NAME = 'טכני', 'כל השאר'
+def domain(i):
+    return TECH_NAME if i in TECH else REST_NAME
+
+HEAD = ["מס'", 'עמוד', 'מסמך / סעיף', 'נוסח השאלה', 'תשובת העירייה', 'תוצאה', 'מקור', 'תחום', 'משמעות עבורנו']
+FILLS = {'מקובל': 'E2EFDA', 'חלקי': 'FFF2CC', 'נדחה': 'FCE4D6', 'לא נענה': 'FCE4D6', 'שינוי': 'DDEBF7'}
+thin = Side(style='thin', color='BFBFBF')
+
+
+def style_header(row):
+    for cell in row:
+        cell.font = Font(bold=True, color='FFFFFF')
+        cell.fill = PatternFill('solid', fgColor='1F4E79')
+
+
+def qa_sheet(ws, rows, table):
+    """rows: [(מס' מקורי, פריט QA)] – מס' נשמר כמו בגיליון הראשי, להפניה."""
     ws.sheet_view.rightToLeft = True
-    head = ["מס'", 'עמוד', 'מסמך / סעיף', 'נוסח השאלה', 'תשובת העירייה', 'תוצאה', 'מקור', 'משמעות עבורנו']
-    ws.append(head)
-    for i, r in enumerate(QA, 1):
-        ws.append([i, *r])
-    widths = [6, 9, 32, 70, 70, 11, 13, 45]
-    for c, w in zip('ABCDEFGH', widths):
+    ws.append(HEAD)
+    for i, q in rows:
+        ws.append([i, *q[:6], domain(i), q[6]])
+    for c, w in zip('ABCDEFGHI', [6, 9, 32, 70, 70, 11, 13, 10, 45]):
         ws.column_dimensions[c].width = w
-    thin = Side(style='thin', color='BFBFBF')
-    fills = {'מקובל': 'E2EFDA', 'חלקי': 'FFF2CC', 'נדחה': 'FCE4D6', 'לא נענה': 'FCE4D6', 'שינוי': 'DDEBF7'}
-    for row in ws.iter_rows(min_row=1, max_row=ws.max_row):
+    for row in ws.iter_rows():
         for cell in row:
             cell.alignment = Alignment(wrap_text=True, vertical='top', horizontal='right', readingOrder=2)
             cell.border = Border(top=thin, bottom=thin, left=thin, right=thin)
-    for cell in ws[1]:
-        cell.font = Font(bold=True, color='FFFFFF')
-        cell.fill = PatternFill('solid', fgColor='1F4E79')
+    style_header(ws[1])
     for r in range(2, ws.max_row + 1):
         res = ws.cell(r, 6).value
-        if res in fills:
-            ws.cell(r, 6).fill = PatternFill('solid', fgColor=fills[res])
-        if ws.cell(r, 8).value:
-            ws.cell(r, 8).font = Font(bold=True)
+        if res in FILLS:
+            ws.cell(r, 6).fill = PatternFill('solid', fgColor=FILLS[res])
+        if ws.cell(r, 9).value:
+            ws.cell(r, 9).font = Font(bold=True)
     ws.freeze_panes = 'A2'
-    t = Table(displayName='QA', ref=f'A1:H{ws.max_row}')
+    t = Table(displayName=table, ref=f'A1:I{ws.max_row}')
     t.tableStyleInfo = TableStyleInfo(name='TableStyleLight1', showRowStripes=False)
     ws.add_table(t)
 
+
+def actions_sheet(wb, actions, note):
     s = wb.create_sheet('מה משתנה')
     s.sheet_view.rightToLeft = True
     s.append(['נושא', 'מה משתנה / מה לעשות', 'אחראי', 'מתי'])
-    for a in ACTIONS:
+    for a in actions:
         s.append(list(a))
     s.append([])
-    ours = sum(1 for q in QA if q[5] == OURS)
-    other = sum(1 for q in QA if q[5] == OTHER)
-    s.append(['סיכום', f'{len(QA)} פריטים: {ours} שאלות שלנו (מתוך 43 שהגשנו), {other} של מציעים אחרים, {len(QA) - ours - other} הודעות העירייה.', '', ''])
+    s.append(['סיכום', note, '', ''])
     for c, w in zip('ABCD', [20, 95, 18, 14]):
         s.column_dimensions[c].width = w
     for row in s.iter_rows():
         for cell in row:
             cell.alignment = Alignment(wrap_text=True, vertical='top', horizontal='right', readingOrder=2)
-    for cell in s[1]:
-        cell.font = Font(bold=True, color='FFFFFF')
-        cell.fill = PatternFill('solid', fgColor='1F4E79')
+    style_header(s[1])
+
+
+# פעולות לפי תחום (נושא בגיליון ACTIONS)
+TECH_ACTIONS = {'בדיקת תשתית', 'CPE', 'SLA', 'מודל כלכלי'}
+
+
+def main(out):
+    numbered = list(enumerate(QA, 1))
+    tech = [x for x in numbered if domain(x[0]) == TECH_NAME]
+    rest = [x for x in numbered if domain(x[0]) == REST_NAME]
+    ours = sum(1 for q in QA if q[5] == OURS)
+    other = sum(1 for q in QA if q[5] == OTHER)
+    note = (f'{len(QA)} פריטים: {ours} שאלות שלנו (מתוך 43 שהגשנו), {other} של מציעים אחרים, {len(QA) - ours - other} הודעות העירייה. '
+            f'{TECH_NAME}: {len(tech)} | {REST_NAME}: {len(rest)}.')
+
+    wb = Workbook()
+    qa_sheet(wb.active, numbered, 'QA')
+    wb.active.title = 'שאלות ותשובות'
+    qa_sheet(wb.create_sheet(TECH_NAME), tech, 'QA_TECH')
+    qa_sheet(wb.create_sheet(REST_NAME), rest, 'QA_REST')
+    actions_sheet(wb, ACTIONS, note)
     wb.save(out)
-    print(f'{out}: {len(QA)} rows ({ours} ours, {other} other)')
+
+    # קבצים נפרדים לחלוקה: טכני → המחלקות הטכניות; כל השאר → מחלקת המכרזים
+    base = out[:-5] if out.endswith('.xlsx') else out
+    for name, rows, tbl, acts in [
+        (TECH_NAME, tech, 'QA_TECH', [a for a in ACTIONS if a[0] in TECH_ACTIONS]),
+        (REST_NAME, rest, 'QA_REST', [a for a in ACTIONS if a[0] not in TECH_ACTIONS]),
+    ]:
+        w = Workbook()
+        qa_sheet(w.active, rows, tbl)
+        w.active.title = name
+        actions_sheet(w, acts, f'{len(rows)} פריטים ({name}). המספור – כמו בקובץ המלא.')
+        w.save(f'{base}_{name.replace(" ", "_")}.xlsx')
+    print(f'{out}: {len(QA)} rows ({ours} ours, {other} other) | {TECH_NAME} {len(tech)} | {REST_NAME} {len(rest)}')
+
 
 if __name__ == '__main__':
     main(sys.argv[1] if len(sys.argv) > 1 else 'תשובות_הבהרה_מכרז_29-2026_גבעתיים.xlsx')
