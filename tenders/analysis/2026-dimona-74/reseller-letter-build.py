@@ -65,23 +65,13 @@ def main(out):
     para(doc, 'ועדת המכרזים', after=0)
     para(doc, 'עיריית דימונה', after=200)
     para(doc, 'א.ג.נ.,', after=200)
-    para(doc, [('הנדון: מכרז פומבי מס\' 74/26 לאספקת רישיונות ושירות תמיכה למוצרי Office 365 עבור עיריית דימונה – '
-                'אישור משווק מורשה של Microsoft', True)], after=240)
-    items = [
-        [('NIMBUS I.P. (ISRAEL) LTD, ח.פ. ____________ (להלן: "נמבוס"), היא שותפה של חברת Microsoft בתוכנית '
-          'Cloud Solution Provider (CSP) כספק עקיף (Indirect Provider), Partner ID: 6637276.', False)],
-        [('הרינו לאשר כי ', False), ('הוט טלקום שותפות מוגבלת, מס\' שותפות 550215255', True),
-         (' (להלן: "המציע"), היא משווק מורשה (Indirect Reseller) של מוצרי Microsoft בתוכנית CSP, באמצעות נמבוס, '
-          'Partner ID של המציע: ____________.', False)],
-        [('המציע מורשה לשווק, למכור ולתת שירות לרישיונות Microsoft, ובכלל זה Microsoft 365 Business Standard, וכן '
-          'למוצרים הנדרשים במכרז: Exchange Online (Plan 1), Microsoft 365 Business Premium, Microsoft 365 Business '
-          'Standard, Microsoft 365 Copilot Business, Power BI Premium Per User ו-Power BI Pro.', False)],
-        [('ההרשאה בתוקף במועד הגשת ההצעות למכרז, ובידי המציע לספק את הרישיונות ואת השירותים נשוא המכרז במשך כל '
-          'תקופת ההתקשרות, לרבות תקופות האופציה.', False)],
-        [('הרישיונות יירכשו על ידי המציע באמצעות נמבוס. ההתקשרות עם עיריית דימונה ושירותי התמיכה יינתנו על ידי המציע.', False)],
-    ]
-    for k, parts in enumerate(items, 1):
-        para(doc, [(f'{k}.  ', False)] + parts, align='both', indent=360)
+    para(doc, [('הנדון: מכרז 74/26 – אישור משווק מורשה', True)], after=240)
+    para(doc, [('אנו, NIMBUS I.P. (ISRAEL) LTD (ח.פ. 514684125), ספק CSP מורשה של Microsoft (Partner ID: 6637276), '
+                'מאשרים כי ', False), ('הוט טלקום שותפות מוגבלת (550215255)', True),
+               (' היא משווק מורשה מטעמנו של רישיונות Microsoft 365, לרבות כל המוצרים הנדרשים במכרז.', False)],
+         align='both', after=120)
+    para(doc, 'ההתקשרות מול העירייה ושירותי התמיכה יינתנו על ידי הוט טלקום בלבד, והאישור בתוקף לכל תקופת ההתקשרות, '
+              'לרבות תקופות האופציה.', align='both', after=360)
     para(doc, 'בכבוד רב,', after=0)
     para(doc, '', after=0)
     para(doc, [('NIMBUS I.P. (ISRAEL) LTD', True)], after=360)
