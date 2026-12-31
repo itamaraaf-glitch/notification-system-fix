@@ -32,7 +32,7 @@ P = [
     ('Microsoft 365 Business Standard', 300, 142.80),
     ('Power BI Premium Per User', 2, 244.80),
     ('Power BI Pro', 6, 142.80),
-    ('Copilot', 1, 214.20),  # תשובה 68 + רשימת מק"טים: Microsoft 365 Copilot Business (CFQ7TTBZWGG1)
+    ('Copilot', 1, 214.20),  # Microsoft 365 Copilot Business – במחירון נמבוס CFQ7TTC0MM8R (CFQ7TTBZWGG1 מרשימת העירייה לא במחירון); אומת 31.12.2026
     ('Microsoft 365 business standard with copilot', 40, 142.80),  # תשובה 68: אותו מק"ט כ-Business Standard (CFQ7TTC0LDPB)
     ('Microsoft 365 business Premium with copilot', 5, 224.40),  # תשובה 68: אותו מק"ט כ-Business Premium (CFQ7TTC0LCHC)
 ]
@@ -107,9 +107,9 @@ for ref in (f'D{S + 2}', f'D{S + 3}', f'I{T}'):
 N = S + 5
 put(f'A{N}', 'הערות (מנמבוס ומהמכרז)', font=BOLD)
 notes = [
-    'למילוי במסמך ד\': עמודות G ו-H בלבד – בעט, בדולר, לפני מע"מ, זהה בשני העותקים. לא להוסיף שורת סה"כ.',
+    'למילוי במסמך ד\': עמודות G ו-H בלבד – בעט, בדולר, לפני מע"מ, זהה בשני העותקים. מותר להוסיף שורת סה"כ (תשובת הבהרה 67).',
     'עמודה H = כמות × מחיר ליחידה (מעוגל ל-2 ספרות) – כך שהכפל בטופס יהיה מדויק.',
-    'לפי תשובות ההבהרה (30.12.2026): "Copilot" = Microsoft 365 Copilot Business ($214.20 עלות נמבוס – מהמחשבון הקודם, לאמת מול נמבוס); שורות "with copilot" = אותו מק"ט כמו Standard / Premium (תשובה 68).',
+    'לפי תשובות ההבהרה (30.12.2026): "Copilot" = Microsoft 365 Copilot Business (מק"ט נמבוס CFQ7TTC0MM8R, $214.20 בהתחייבות שנתית מראש – אומת מול המחירון; המק"ט CFQ7TTBZWGG1 שבתשובות ההבהרה אינו במחירון); שורות "with copilot" = אותו מק"ט כמו Standard / Premium (תשובה 68).',
     'תשובה 132: הרכישה תבוצע לפי הכמות המותרת (מגבלת 300 ל-Business). מחירים קבועים ל-12 חודשי ההתקשרות; באופציה – לפי שיעור העלאת Microsoft (תשובות 2, 4). תשלום פעם אחת עם קבלת הרישיונות (תשובה 115).',
     'ייתכן שהעירייה זכאית לתמחור Government – לבדוק מול C-Data (לפי נמבוס).',
     'תשלום שוטף + 45 מאישור החשבון (תשובה 81) – מימון ≈ 1% מההכנסה, לא כלול כאן.',
