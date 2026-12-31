@@ -1,6 +1,8 @@
 """מחשבון העמסה – עיריית דימונה, מכרז 74/26 (רק 8 המוצרים של המכרז, בלי אופטימייז).
 
-עלות הרכישה של HOT: מחירון נמבוס "עיריית דימונה – מחירי הוט, תשלום שנתי מראש" (מייל "מחירים דימונה", 30.12.2026).
+עלות הרכישה של HOT: מחירון נמבוס "עיריית דימונה – מחירי הוט, תשלום שנתי מראש" (מייל "מחירים דימונה", 30.12.2026),
+מותאם לתשובות ההבהרה (30.12.2026): "Copilot" = Microsoft 365 Copilot Business; שורות "with copilot" = אותו מק"ט
+כמו Business Standard / Premium (Copilot Chat כלול ברישיון) – תשובה 68 ורשימת המק"טים.
 המחיר ללקוח = עלות × (1 + העמסה). העמסה כללית בתא C3; העמסה לשורה בעמודה E גוברת עליה.
 התוצאה – המחיר ליחידה לשנה בדולר לפני מע"מ, למילוי במסמך ד' (בעט).
 
@@ -30,9 +32,9 @@ P = [
     ('Microsoft 365 Business Standard', 300, 142.80),
     ('Power BI Premium Per User', 2, 244.80),
     ('Power BI Pro', 6, 142.80),
-    ('Copilot', 1, 306.00),
-    ('Microsoft 365 business standard with copilot', 40, 239.70),
-    ('Microsoft 365 business Premium with copilot', 5, 326.40),
+    ('Copilot', 1, 214.20),  # תשובה 68 + רשימת מק"טים: Microsoft 365 Copilot Business (CFQ7TTBZWGG1)
+    ('Microsoft 365 business standard with copilot', 40, 142.80),  # תשובה 68: אותו מק"ט כ-Business Standard (CFQ7TTC0LDPB)
+    ('Microsoft 365 business Premium with copilot', 5, 224.40),  # תשובה 68: אותו מק"ט כ-Business Premium (CFQ7TTC0LCHC)
 ]
 
 wb = Workbook()
@@ -96,7 +98,7 @@ put(f'A{S + 1}', 'סה"כ הצעה לשנה (₪, לפני מע"מ)')
 put(f'D{S + 1}', f'=H{T}*$C$4', ILS, font=BOLD, al=C_AL)
 put(f'A{S + 2}', 'מרווח לשנה (₪)')
 put(f'D{S + 2}', f'=I{T}*$C$4', ILS, font=BOLD, al=C_AL)
-put(f'A{S + 3}', 'מרווח ל-36 חודשים (₪, בלי העלאות מחיר של Microsoft)')
+put(f'A{S + 3}', 'מרווח ל-36 חודשים (₪, אם יממשו את כל האופציות)')
 put(f'D{S + 3}', f'=I{T}*$C$4*3', ILS, font=BOLD, al=C_AL)
 for ref in (f'D{S + 2}', f'D{S + 3}', f'I{T}'):
     ws.conditional_formatting.add(ref, CellIsRule(operator='lessThan', formula=['0'], fill=RED))
@@ -107,10 +109,10 @@ put(f'A{N}', 'הערות (מנמבוס ומהמכרז)', font=BOLD)
 notes = [
     'למילוי במסמך ד\': עמודות G ו-H בלבד – בעט, בדולר, לפני מע"מ, זהה בשני העותקים. לא להוסיף שורת סה"כ.',
     'עמודה H = כמות × מחיר ליחידה (מעוגל ל-2 ספרות) – כך שהכפל בטופס יהיה מדויק.',
-    'חבילות Business (כולל עם Copilot) מוגבלות ל-300 משתמשים ב-Tenant; במכרז 346 – לבדוק (שאלת הבהרה 13).',
-    '"Copilot" תומחר כ-Microsoft 365 Copilot ($306). אם הכוונה ל-Copilot Business – העלות נמוכה יותר (שאלת הבהרה 14).',
+    'לפי תשובות ההבהרה (30.12.2026): "Copilot" = Microsoft 365 Copilot Business ($214.20 עלות נמבוס – מהמחשבון הקודם, לאמת מול נמבוס); שורות "with copilot" = אותו מק"ט כמו Standard / Premium (תשובה 68).',
+    'תשובה 132: הרכישה תבוצע לפי הכמות המותרת (מגבלת 300 ל-Business). מחירים קבועים ל-12 חודשי ההתקשרות; באופציה – לפי שיעור העלאת Microsoft (תשובות 2, 4). תשלום פעם אחת עם קבלת הרישיונות (תשובה 115).',
     'ייתכן שהעירייה זכאית לתמחור Government – לבדוק מול C-Data (לפי נמבוס).',
-    'המחיר קבוע ל-36 חודשים; העלאת מחיר של Microsoft יורדת מהמרווח. מימון (שוטף + 45) ≈ 2% מההכנסה – לא כלול כאן.',
+    'תשלום שוטף + 45 מאישור החשבון (תשובה 81) – מימון ≈ 1% מההכנסה, לא כלול כאן.',
 ]
 for i, t in enumerate(notes):
     put(f'A{N + 1 + i}', '• ' + t)
